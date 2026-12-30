@@ -85,7 +85,7 @@ def chip(x,y,label,fill,edge,fg="#fff",size=17,w=None):
     w=w or (len(label)*size*0.68+34)
     return clay(x,y,w,40,fill,edge,20)+T(x+w/2,y+27,label,size,fg,900,"middle")
 def badge_num(x,y,n,fill,edge):
-    return f'<g filter="url(#sh)"><circle cx="{x}" cy="{y+4}" r="24" fill="{edge}"/><circle cx="{x}" cy="{y}" r="24" fill="{fill}"/><ellipse cx="{x-7}" cy="{y-9}" rx="9" ry="5" fill="#fff" opacity=".45"/></g>'+T(x,y+8,str(n),22,"#fff",900,"middle")
+    return f'<g filter="url(#sh)"><circle cx="{x}" cy="{y+4}" r="24" fill="{edge}"/><circle cx="{x}" cy="{y}" r="24" fill="{fill}"/><ellipse cx="{x-10}" cy="{y-12}" rx="7" ry="4" fill="#fff" opacity=".45"/></g>'+T(x,y+8,str(n),22,"#fff",900,"middle")
 def sparkles(pts,colors=(GREEN,SUN,SKY,PURPLE,TEAL)):
     return "".join(f'<circle class="tw" style="animation-delay:{i*0.35}s" cx="{x}" cy="{y}" r="{r}" fill="{colors[i%len(colors)]}"/>' for i,(x,y,r) in enumerate(pts))
 def spool(x,y,c,s=1,label="thread"):
@@ -297,12 +297,12 @@ def counter(x,y,w=560):
     <path d="M{bx+14} {y-36} h52 M{bx+14} {y-24} h52 M{bx+94} {y-36} h52 M{bx+94} {y-24} h52" stroke="{SKY}" stroke-width="3" opacity=".55"/></g>'''
     s+=f'<rect x="{bx+8}" y="{y-66}" width="64" height="20" rx="10" fill="#FFFDF4"/><rect x="{bx+88}" y="{y-66}" width="64" height="20" rx="10" fill="#FFFDF4"/>'+T(bx+40,y-52,"UDAAR",11,DCORAL,900,"middle")+T(bx+120,y-52,"WASOLI",11,DGREEN,900,"middle")
     # coins stack
-    cx=x+w-196
+    kk=w/560.0; cx=x+int(364*kk)+60
     for k in range(3):
         s+=f'<ellipse cx="{cx}" cy="{y-20-k*9}" rx="27" ry="9.5" fill="{DSUN}"/><ellipse cx="{cx}" cy="{y-23-k*9}" rx="27" ry="9.5" fill="{SUN}"/>'
-    s+=f'<g class="float"><circle cx="{cx+44}" cy="{y-38}" r="21" fill="{SUN}"/><circle cx="{cx+44}" cy="{y-38}" r="15" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3"/></g>'+T(cx+44,y-32,"Rs",13,"#7A5200",900,"middle")
+    s+=f'<g class="float"><circle cx="{cx+26}" cy="{y-56}" r="21" fill="{SUN}"/><circle cx="{cx+44}" cy="{y-38}" r="15" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3"/></g>'+T(cx+26,y-50,"Rs",13,"#7A5200",900,"middle")
     # receipt printer with curling receipt
-    px=x+w-108
+    px=x+w-int(108*kk)-8
     s+=f'''<g filter="url(#sh)"><path d="M{px+16} {y-52} q22-20 44-6 l-4 30 h-36z" fill="#fff"/>
     <path d="M{px+24} {y-46} h28 M{px+24} {y-36} h28" stroke="#9AB" stroke-width="3.4"/>
     <rect x="{px}" y="{y-30}" width="76" height="34" rx="11" fill="#334155"/>
@@ -317,7 +317,7 @@ def scene_bg(t,w,h):
     return f'''<ellipse cx="{w*0.16:.0f}" cy="{h*0.20:.0f}" rx="{w*0.34:.0f}" ry="{h*0.42:.0f}" fill="url(#mesh1)"/><ellipse cx="{w*0.86:.0f}" cy="{h*0.24:.0f}" rx="{w*0.32:.0f}" ry="{h*0.40:.0f}" fill="url(#mesh2)"/><ellipse cx="{w*0.52:.0f}" cy="{h*0.88:.0f}" rx="{w*0.40:.0f}" ry="{h*0.34:.0f}" fill="url(#mesh3)"/><rect x="0" y="{h*0.72:.0f}" width="{w}" height="{h*0.28:.0f}" fill="{t['panel']}" opacity=".55"/>
     <path d="M0 {h*0.72:.0f} H{w}" stroke="{t['line']}" stroke-width="4" opacity=".6"/>{panels}{rays}
     <ellipse cx="{w/2}" cy="{h-26}" rx="{w*0.36:.0f}" ry="20" fill="{CORAL}" opacity=".08"/>
-    <ellipse cx="{w/2}" cy="{h-26}" rx="{w*0.27:.0f}" ry="13" fill="none" stroke="{SUN}" stroke-width="3" stroke-dasharray="9 8" opacity=".4"/>'''
+'''
 def bunting(x,y,w):
     cols=[GREEN,SKY,SUN,CORAL,PURPLE,TEAL]; out=f'<path d="M{x} {y} Q{x+w/2} {y+44} {x+w} {y}" fill="none" stroke="#8AA79B" stroke-width="3.5"/>'
     for i in range(9):
@@ -468,11 +468,13 @@ def phone(x,y,w=230,h=400,t=None,scale=1,notify=False):
     {T(204,303,"4/6",12.5,INK,900,"end")}
     <rect x="10" y="320" width="210" height="70" rx="26" fill="#24473E"/>{nav}{notif}</g>'''
 def header(t,kicker,title,sub,w=1200):
+    tsize=min(54,int((w-150)/(len(title)*0.60))) if len(title)>30 else 54
+    ssize=min(22,int((w-150)/(len(sub)*0.52))) if len(sub)>62 else 22
     return (chip(56,40,kicker,GREEN,DGREEN,size=16)
-            +T(56,140,title,54,t["ink"],900,ls="-0.5")
+            +T(56,140,title,tsize,t["ink"],900,ls="-0.5")
             +f'<path d="M58 158 h{min(560,60+len(title)*13)}" stroke="url(#title)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 9" class="flow"/>'
-            +T(56,192,sub,22,t["mut"],700)
-            +sparkles([(1120,66,5),(1064,104,4),(1148,132,4)]))
+            +T(56,192,sub,ssize,t["mut"],700)
+            +sparkles([(w-70,58,5),(w-120,92,4),(w-44,116,4)]))
 def save(rel,content):
     p=os.path.join(ROOT,rel); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,"w").write(content); print(rel,len(content))
@@ -569,7 +571,7 @@ def hero(theme,mobile=False):
         {clock(330,500,32)}
         {fabric(560,462,58,112,SKY)}{fabric(626,462,58,112,CORAL)}{fabric(692,462,58,112,SUN)}
         <rect x="548" y="576" width="216" height="14" rx="7" fill="{BROWN}"/>
-        {T(560,452,"fabric shelf",15,t["mut"],900)}
+        <rect x="552" y="434" width="104" height="26" rx="13" fill="{t['panel']}"/>{T(560,452,"fabric shelf",15,t["mut"],900)}
         <path d="M104 624 h196" stroke="#8AA79B" stroke-width="5" stroke-linecap="round"/>
         <g class="sway">{mini_kurta(152,664,TEAL,0.72)}</g><g class="sway">{mini_kurta(248,664,PURPLE,0.72)}</g>
         {bulb(812,424)}
@@ -597,7 +599,7 @@ def hero(theme,mobile=False):
         </g>'''
         return svg(900,1120,body,t,"Darzi Khata mobile hero — tailor measuring a customer in a clay shop, conceptual illustration")
     body=f'''
-    {sparkles([(70,60,5),(760,54,5),(1540,70,6),(70,590,5),(1546,580,5),(820,596,4)])}
+    {sparkles([(70,60,5),(760,54,5),(1540,70,6),(1546,580,5),(820,596,4)])}
     <g class="fade">{chip(64,52,"TAILOR SHOP PWA · درزی کھاتا · CONCEPTUAL ART",GREEN,DGREEN,size=16)}</g>
     <g class="fade d1">{T(64,168,"Darzi Khata",88,t["ink"],900,ls="-1")}
     <text x="64" y="244" font-size="56" font-weight="900" letter-spacing="-0.5" fill="url(#title)">paper khata,</text>
@@ -709,8 +711,8 @@ def at_a_glance():
         body+=T(x+126,556,title,24,t["ink"],900,"middle")
         for j,line in enumerate(sub.split("\n")): body+=T(x+126,582+j*22,line,16.5,t["mut"],700,"middle")
         body+="</g>"
-        if i<3: body+=f'<path d="M{x+256} 374 h22" stroke="{SUN}" stroke-width="7" stroke-linecap="round" class="flow"/><path d="M{x+272} 362 l16 12-16 12z" fill="{SUN}"/>'
-    body+=cat(132,648,0.62)
+        if i<3: body+=f'<path d="M{x+254} 374 h12" stroke="{SUN}" stroke-width="7" stroke-linecap="round" class="flow"/><path d="M{x+264} 364 l13 10-13 10z" fill="{SUN}"/>'
+    body+=cat(104,664,0.55)
     body+=T(600,690,"grahak → naap → order → khata → wasoli · honest labels throughout",17,t["mut"],800,"middle",mono=True)
     return svg(1200,716,body,t,"At a glance: paper khata to phone app to Supabase triggers to delivery")
 
@@ -729,7 +731,6 @@ def features():
         x=56+(i%4)*282; y=224+(i//4)*216
         body+=f'<g class="fade d{i%3}">{card(t,x,y,252,188,28)}'
         body+=f'<rect x="{x+14}" y="{y+14}" width="224" height="86" rx="20" fill="{c}" opacity=".14"/>'
-        body+=f'<path d="M{x+14} {y+78} h224" stroke="{c}" stroke-width="3" opacity=".3"/>'
         body+=clay(x+24,y+24,64,64,c,e,20)
         icons=["M14 44 V28 M32 44 V18 M50 44 V34","M32 16 a12 12 0 1 1 0 24 a12 12 0 1 1 0-24 M14 52 q18-16 36 0",
                "M10 32 h44 M16 24 v14 M28 24 v10 M40 24 v14 M52 24 v10","M12 20 h40 M12 34 h28 M12 48 h36",
@@ -775,10 +776,10 @@ def order_journey():
     stages=[("Pending","order placed",SKY,DSKY),("Cutting","fabric cut",PURPLE,DPURPLE),
             ("Stitching","karigar at machine",CORAL,DCORAL),("Finishing","press + check",SUN,DSUN),
             ("Ready","WhatsApp ping",TEAL,"#0E9B8F"),("Delivered","receipt + wasoli",GREEN,DGREEN)]
-    body=scene_bg(t,1200,600)+header(t,"ORDER PIPELINE · orders_v6.js","Six stitches from order to delivered","Animated SVG version — every label fully readable, nothing clipped.")
+    body=scene_bg(t,1200,620)+header(t,"ORDER PIPELINE · orders_v6.js","Six stitches from order to delivered","Animated SVG version — every label fully readable, nothing clipped.")
     body+=f'<path d="M880 196 C 950 150, 1030 210, 1110 168" fill="none" stroke="{SUN}" stroke-width="5" stroke-dasharray="10 8" class="flow"/>'
-    body+=f'<g class="walk">{character(1002,118,0.34)}</g>'
-    body+=chip(1064,116,"chal bhai ✓",GREEN,DGREEN,size=13)
+    body+=f'<g class="walk">{character(1096,150,0.30)}</g>'
+    body+=chip(940,196,"chal bhai ✓",GREEN,DGREEN,size=13)
     body+=f'<path d="M70 540 C 340 470, 560 580, 820 516 S 1080 480, 1140 530" fill="none" stroke="{t["line"]}" stroke-width="26" stroke-linecap="round" opacity=".55"/>'
     body+=f'<path d="M70 540 C 340 470, 560 580, 820 516 S 1080 480, 1140 530" fill="none" stroke="{CREAM}" stroke-width="5" stroke-dasharray="16 14" class="flow" opacity=".8"/>'
     body+=f'<path d="M110 372 C 320 300, 460 444, 660 372 S 1000 300, 1100 372" fill="none" stroke="{SUN}" stroke-width="6" stroke-dasharray="12 10" class="flow"/>'
@@ -801,7 +802,7 @@ def order_journey():
         else: body+=f'<g filter="url(#sh)"><circle cx="{x+84}" cy="390" r="34" fill="#0E9B8F"/><circle cx="{x+84}" cy="386" r="34" fill="{c}"/><ellipse cx="{x+70}" cy="368" rx="12" ry="6" fill="#fff" opacity=".5"/></g><path d="M{x+68} 386 l12 12 l22-24" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
         body+=T(x+84,458,title,21,t["ink"],900,"middle")+T(x+84,484,sub,14.5,t["mut"],700,"middle")+"</g>"
     body+=T(600,562,"pending → cutting → stitching → finishing → ready → delivered",18,t["mut"],800,"middle",mono=True)
-    return svg(1200,600,body,t,"Six-stage order pipeline ending in Delivered")
+    return svg(1200,620,body,t,"Six-stage order pipeline ending in Delivered")
 
 def khata():
     t=TH["dark"]
@@ -815,7 +816,7 @@ def khata():
     body+=f'<rect x="472" y="268" width="228" height="52" rx="14" fill="{GREEN}" opacity=".18"/>'
     body+=T(314,300,"UDAAR",26,DCORAL,900,"middle")+T(314,330,"credit given",16,INK,700,"middle")
     body+=T(586,300,"WASOLI",26,DGREEN,900,"middle")+T(586,330,"payment received",16,INK,700,"middle")
-    for i,(cx,cy) in enumerate([(262,238),(450,228),(640,238)]):
+    for i,(cx,cy) in enumerate([(262,252),(450,244),(640,252)]):
         body+=f'<g class="coinDrop" style="animation-delay:{i*0.8}s"><circle cx="{cx}" cy="{cy}" r="16" fill="{SUN}"/><circle cx="{cx}" cy="{cy}" r="11" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2.6"/>'+T(cx,cy+4,"Rs",10,"#7A5200",900,"middle")+"</g>"
     for j in range(4):
         yy=362+j*36
@@ -887,7 +888,7 @@ def architecture():
     body+=f'<path d="M70 592 L560 520 L1130 592 L640 656Z" fill="{t["panel"]}" opacity=".55"/>'
     # shop awning over phone + plant: shop-to-cloud story
     
-    body+=plant(66,540,0.85)
+    body+=plant(48,548,0.72)
     # street + shop exterior mini (left bottom) and cloud city (right top)
     body+=f'<rect x="36" y="596" width="300" height="32" rx="10" fill="#334155"/><path d="M48 612 h276" stroke="{SUN}" stroke-width="5" stroke-dasharray="18 14"/>'
     body+=f'<g opacity=".95"><rect x="760" y="196" width="52" height="64" rx="10" fill="#DCE9F0"/><rect x="824" y="178" width="62" height="82" rx="10" fill="#FFFFFF"/><rect x="898" y="202" width="48" height="58" rx="10" fill="#DCE9F0"/></g>'
@@ -933,7 +934,7 @@ def data_flow():
            ("Trigger fires","update_customer_\nbalance()",CORAL,DCORAL),("Balance sync","balance_after\nsnapshot",GREEN,DGREEN),
            ("Receipt + ping","80mm print\nWhatsApp",SUN,DSUN)]
     body=scene_bg(t,1200,580)+header(t,"GLOWING DATA FLOW","Order in, balance updated — automatically","The database does the bookkeeping; the tailor does the tailoring.")
-    body+=f'<path d="M40 536 C 340 496, 760 560, 1160 522" fill="none" stroke="{SUN}" stroke-width="5" stroke-dasharray="11 9" class="flow"/>'
+    body+=f'<path d="M40 528 C 340 492, 760 540, 1160 514" fill="none" stroke="{SUN}" stroke-width="5" stroke-dasharray="11 9" class="flow"/>'
     for i,(title,sub,c,e) in enumerate(steps):
         x=46+i*228
         body+=f'<g class="fade d{i%3}">{card(t,x,250,202,272,28)}{badge_num(x+101,300,i+1,c,e)}'
@@ -948,8 +949,7 @@ def data_flow():
         for j,line in enumerate(sub.split("\n")): body+=T(x+101,480+j*20,line,14.5,t["mut"],700,"middle",mono=True)
         body+="</g>"
         if i<4: body+=f'<path d="M{x+206} 370 h18" stroke="{t["glow"]}" stroke-width="7" stroke-linecap="round" class="flow" filter="url(#glowf)"/>'
-    body+=cat(84,540,0.58)
-    body+=T(600,548,"conceptual flow from verified schema + modules · not a live trace",17,t["mut"],800,"middle",mono=True)
+        body+=T(600,548,"conceptual flow from verified schema + modules · not a live trace",17,t["mut"],800,"middle",mono=True)
     return svg(1200,580,body,t,"Data flow from order creation through trigger to balance sync and receipt")
 
 def er():
@@ -1006,19 +1006,19 @@ def stats():
     # linear bar comparison (true scale) under legend
     for i,(pct,c,lab) in enumerate(parts):
         y=522+i*26
-        body+=T(470,y+5,lab.split()[0],14,t["mut"],800)
+        body+=T(458,y+6,lab.split()[0],16.5,t["mut"],900)
         body+=f'<rect x="566" y="{y-9}" width="150" height="15" rx="7.5" fill="{t["line"]}"/>'
         body+=f'<rect x="566" y="{y-9}" width="{max(7,150*pct/88):.0f}" height="15" rx="7.5" fill="{c}"/><rect x="566" y="{y-9}" width="{max(7,150*pct/88):.0f}" height="6" rx="3" fill="#fff" opacity=".4"/>'
-    body+=T(56,566,"Markdown excluded · SQL = PLpgSQL",15.5,t["mut"],700)
+    body+=T(56,584,"Markdown excluded · SQL = PLpgSQL",15.5,t["mut"],700)
     facts=[("20","root files",SKY,DSKY),("5","app tabs",GREEN,DGREEN),("6","order stages",CORAL,DCORAL),("10","naap fields",PURPLE,DPURPLE)]
     for i,(n,lab,c,e) in enumerate(facts):
         x=760+(i%2)*210; y=252+(i//2)*150
         body+=clay(x,y,190,126,c,e,26)+T(x+95,y+62,n,44,"#fff",900,"middle")+T(x+95,y+96,lab,18,"#fff",800,"middle")
-    for sx in (726,1164):
+    for sx in ():
         for k in range(4):
             body+=f'<ellipse cx="{sx}" cy="{578-k*10}" rx="30" ry="10" fill="{DSUN}"/><ellipse cx="{sx}" cy="{575-k*10}" rx="30" ry="10" fill="{SUN}"/>'
         body+=T(sx,552,"Rs",13,"#7A5200",900,"middle")
-    body+=T(965,590,"80mm receipt · 300ms search debounce",17,t["mut"],800,"middle",mono=True)
+    body+=T(980,596,"80mm receipt · 300ms search debounce",17,t["mut"],800,"middle",mono=True)
     return svg(1200,620,body,t,"Language composition and verified repository facts")
 
 def terminal():
@@ -1029,9 +1029,9 @@ def terminal():
            ("→ open http://localhost:3000",TEAL),
            ("✓ PWA shell · 5 tabs · khata ready (demo)",GREEN)]
     body=scene_bg(t,1200,620)+header(t,"QUICK START · TERMINAL","Three commands to the counter","Full steps in docs/installation.md — missing bootstrap noted honestly.")
-    body+=f'<g class="walk">{character(1068,392,0.62)}</g>'
+    body+=f'<g class="walk">{character(1090,400,0.52)}</g>'
     body+=f'<rect x="90" y="532" width="1020" height="26" rx="12" fill="url(#wood)"/><rect x="130" y="558" width="26" height="54" fill="#7A4E28"/><rect x="1044" y="558" width="26" height="54" fill="#7A4E28"/>'
-    body+=plant(112,470,0.8)+cat(1108,502,0.6)
+    body+=plant(76,478,0.75)+cat(1128,540,0.55)
     body+=clay(140,232,920,300,"#10231E","#0B201B",28)
     body+=f'<path d="M140 260 a28 28 0 0 1 28-28 h864 a28 28 0 0 1 28 28 v28 h-920z" fill="#1C3A32"/>'
     for i,c in enumerate([CORAL,SUN,GREEN]): body+=f'<circle cx="{190+i*38}" cy="260" r="13" fill="{c}"/><ellipse cx="{185+i*38}" cy="255" rx="5" ry="3" fill="#fff" opacity=".5"/>'
@@ -1112,13 +1112,13 @@ def shopfront():
     body+=character(1064,300,0.92)+customer(1236,322,0.82)+karigar(1396,392,0.72)+machine(1470,452,0.62)
     body+=hand(1152,318,1.0,rot=-28)+shopping_bag(1318,486,0.92)
     body+=cat(986,500,0.78)+plant(96,486,0.95)+plant(1510,486,0.95)
-    body+=glass_chip(648,196,"naap · khata · wasoli ✦",TEAL)
+    body+=chip(630,192,"naap · khata · wasoli ✦","#17332C","#0B201B",size=15)
     # pavement
     body+=f'<rect x="40" y="520" width="1520" height="34" rx="14" fill="#334155"/><path d="M60 537 h1480" stroke="{SUN}" stroke-width="5" stroke-dasharray="26 20" opacity=".8"/>'
     body+=street_lamp(36,392,0.92)+street_lamp(1470,392,0.92)
     body+=rickshaw(300,478,0.72)
     body+=clay(1436,262,128,52,SUN,DSUN,16)+T(1500,286,"CHAI",17,INK,900,"middle")+T(1500,306,"dhaba · demo",12,INK,800,"middle")
-    body+=speech(952,162,"Assalamualaikum ✓",GREEN,"left")
+    body+=speech(940,150,"Assalamualaikum ✓",GREEN,"left")
     return svg(1600,560,body,t,"Darzi Khata shopfront with signboard, awning, window kurtas and waving characters, conceptual illustration")
 
 def character_cards():
@@ -1132,7 +1132,7 @@ def character_cards():
         body+=f'<g class="fade d{i}">{card(t,x,224,340,352,32)}'
         body+=f'<rect x="{x+16}" y="240" width="308" height="196" rx="24" fill="{c}" opacity=".16"/>'
         body+=bunting(x+26,248,288)
-        if i==0: body+=character(x+158,318,0.62)+glass_chip(x+222,262,"naap ✓",SKY)
+        if i==0: body+=character(x+158,318,0.62)+chip(x+228,258,"naap ✓",SKY,DSKY,size=14)
         elif i==1: body+=customer(x+158,326,0.58)+shopping_bag(x+258,398,0.8)
         else: body+=karigar(x+128,356,0.72)+machine(x+216,392,0.66)
         body+=clay(x+92,448,156,44,c,e,22)+T(x+170,477,name,24,"#fff",900,"middle")
@@ -1263,7 +1263,7 @@ def day_in_shop():
         elif i==2:
             body+=character(cx-34,340,0.36)+customer(cx+36,352,0.32)+tape_stretch(cx-6,372,cx+52,378)
         elif i==3:
-            body+=karigar(cx-30,366,0.42)+machine(cx+34,386,0.44)
+            body+=karigar(cx-30,366,0.42)+machine(cx+24,386,0.38)
         elif i==4:
             body+=calculator(cx-34,382,0.52)+f'<g class="coinDrop"><circle cx="{cx+48}" cy="352" r="17" fill="{SUN}"/></g>'+T(cx+48,358,"Rs",12,"#7A5200",900,"middle")
         elif i==5:
@@ -1272,11 +1272,211 @@ def day_in_shop():
         body+=clay(x+22,490,132,40,acc,acc,20)+T(cx,516,title,16.5,"#fff",900,"middle")
         body+=T(cx,550,sub,13.5,t["mut"],800,"middle")
         if i<6:
-            body+=f'<path d="M{x+178} 386 h12" stroke="{SUN}" stroke-width="6" stroke-linecap="round"/><path d="M{x+186} 378 l12 8 l-12 8z" fill="{SUN}"/>'
+            body+=f'<path d="M{x+178} 386 h7" stroke="{SUN}" stroke-width="6" stroke-linecap="round"/><path d="M{x+183} 379 l10 7 l-10 7z" fill="{SUN}"/>'
         body+="</g>"
-    body+=cat(1306,586,0.62)+plant(52,600,0.68)
+    body+=cat(1336,600,0.55)+plant(36,612,0.6)
     body+=T(700,622,"grahak → naap → silai → wasoli → delivery · demo din, asal modules",16,t["mut"],800,"middle",mono=True)
     return svg(1400,640,body,t,"A day in the Darzi Khata shop from morning shutter to night closing, illustrative timeline")
+
+# ---------- v6 showpieces ----------
+def mini_screen(x,y,w,h,title,c,body_inner):
+    s=f'<g filter="url(#sh)"><rect x="{x}" y="{y+8}" width="{w}" height="{h}" rx="34" fill="#1E3A34"/>'
+    s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="#24473E"/>'
+    s+=f'<rect x="{x+9}" y="{y+9}" width="{w-18}" height="{h-18}" rx="27" fill="#F4FBF2"/>'
+    s+=f'<path d="M{x+9} {y+36} a27 27 0 0 1 27-27 h{w-72} a27 27 0 0 1 27 27 v34 h-{w-18}z" fill="{c}"/>'
+    s+=f'<rect x="{x+w/2-26}" y="{y+16}" width="52" height="8" rx="4" fill="#17332C" opacity=".5"/>'
+    s+=T(x+w/2,y+56,title,17,"#fff",900,"middle")
+    s+=body_inner
+    # bottom nav dots+labels tiny but spaced
+    tabs=["Home","Grahak","Orders","Khata","Report"]
+    for i,lab in enumerate(tabs):
+        cx=x+34+i*(w-68)/4
+        s+=f'<circle cx="{cx:.0f}" cy="{y+h-42}" r="9" fill="{[GREEN,SKY,SUN,PURPLE,CORAL][i]}"/>'
+        s+=T(cx,y+h-16,lab,9.5,"#5B6B63",800,"middle")
+    return s+"</g>"
+
+def app_screens():
+    t=TH["dark"]; W,H=1400,760
+    body=scene_bg(t,W,H)+header(t,"APP SCREENS · CONCEPTUAL UI","Paanch screens, poori dukaan","Five-tab PWA illustrated from verified modules — demo data, not live screenshots.",w=W)
+    screens=[]
+    # Home
+    inner=""
+    for i,(lab,val,c) in enumerate([("Aaj Ki Wasoli","Rs demo",GREEN),("Total Udaar","Rs demo",CORAL),("Ready Orders","demo",SUN)]):
+        yy=300+i*74
+        inner+=clay(0,0,0,0,GREEN,DGREEN,1) if False else ""
+        inner+=f'<rect x="0" y="0" width="0" height="0" fill="none"/>'
+    # build each screen with absolute coords via helper closure
+    def row(x,y,w,lab,val,c):
+        return clay(x+18,y,w-36,56,"#FFFFFF","#D8E2DC",16)+f'<circle cx="{x+46}" cy="{y+28}" r="15" fill="{c}"/>'+T(x+72,y+26,lab,14.5,INK,900)+T(x+72,y+46,val,12,"#7A8A80",700)
+    def pillrow(x,y,w,lab,c):
+        return clay(x+18,y,w-36,44,c,c,22)+T(x+w/2,y+29,lab,14,"#fff",900,"middle")
+    specs=[]
+    x0=52; w=232; y0=228; h=420
+    # 1 Home
+    b=row(x0,y0+92,w,"Aaj Ki Wasoli","Rs demo",GREEN)+row(x0,y0+160,w,"Total Udaar","Rs demo",CORAL)+row(x0,y0+228,w,"Ready Orders","demo count",SUN)
+    specs.append((x0,"Home",GREEN,b,"dashboard.js"))
+    # 2 Grahak
+    x=x0+262; b=f'<rect x="{x+18}" y="{y0+92}" width="{w-36}" height="40" rx="20" fill="#fff"/><circle cx="{x+42}" cy="{y0+112}" r="8" fill="none" stroke="#7A8A80" stroke-width="3.4"/><path d="M{x+48} {y0+118} l7 7" stroke="#7A8A80" stroke-width="3.4" stroke-linecap="round"/>'+T(x+62,y0+119,"Grahak dhundo…",13,"#7A8A80",700)
+    for i,(nm,bal,c) in enumerate([("Grahak A","udaar demo",CORAL),("Grahak B","clear ✓",GREEN),("Grahak C","udaar demo",SUN)]):
+        b+=row(x,y0+146+i*68,w,nm,bal,c)
+    specs.append((x,"Grahak",SKY,b,"customers.js"))
+    # 3 Naap
+    x=x0+524; b=""
+    for i,f in enumerate(["lambai","chaati","kamar","kandha","bazoo","gala"]):
+        yy=y0+88+i*42
+        b+=clay(x+18,yy,w-36,34,"#FFFFFF","#D8E2DC",12)+T(x+32,yy+24,f,13.5,INK,800,mono=True)+T(x+w-32,yy+24,"demo",12,"#7A8A80",700,"end")
+    b+=T(x+w/2,y0+88+6*42+20,"+ 4 more fields",13,"#5B6B63",900,"middle")
+    specs.append((x,"Naap",SUN,b,"10 fields"))
+    # 4 Orders
+    x=x0+786; b=""
+    for i,(st,c) in enumerate([("Pending",SKY),("Cutting",PURPLE),("Stitching",CORAL),("Finishing",SUN),("Ready",TEAL),("Delivered",GREEN)]):
+        yy=y0+92+i*44
+        b+=clay(x+18,yy,w-36,36,c,c,18)+f'<circle cx="{x+44}" cy="{yy+18}" r="13" fill="#FFFFFF"/>'+T(x+44,yy+24,str(i+1),14,c,900,"middle")+T(x+70,yy+24,st,14.5,"#fff",900)
+    specs.append((x,"Orders",CORAL,b,"orders_v6.js"))
+    # 5 Khata
+    x=x0+1048; b=row(x,y0+92,w,"Udaar diya","Rs demo",CORAL)+row(x,y0+160,w,"Wasoli mili","Rs demo",GREEN)
+    b+=clay(x+18,y0+236,w-36,64,"#17332C","#0B201B",16)+T(x+w/2,y0+262,"Balance",13,"#B9D8CE",800,"middle")+T(x+w/2,y0+288,"Rs demo",19,"#fff",900,"middle")
+    b+=pillrow(x,y0+312,w,"WhatsApp reminder",GREEN)
+    specs.append((x,"Khata",PURPLE,b,"khata.js"))
+    for x,title,c,inner,cap in specs:
+        body+=f'<g class="fade">{mini_screen(x,y0,w,h,title,c,inner)}</g>'
+        body+=T(x+w/2,y0+h+34,cap,15,t["mut"],800,"middle",mono=True)
+    body+=cat(1348,700,0.55)
+    body+=T(W/2,730,"conceptual screens from verified modules · all values demo",16,t["mut"],800,"middle",mono=True)
+    return svg(W,H,body,t,"Five conceptual app screens: Home, Grahak, Naap, Orders, Khata with demo data")
+
+def whatsapp_flow():
+    t=TH["dark"]; W,H=1200,700
+    body=scene_bg(t,W,H)+header(t,"WHATSAPP FLOW · wa.me","Ping gaya, grahak khush","Order-ready and udaar reminders via wa.me links — demo chat, masked number.")
+    # phone chat center
+    x,y,w,h=380,222,440,420
+    body+=f'<g filter="url(#sh)"><rect x="{x}" y="{y+8}" width="{w}" height="{h}" rx="38" fill="#1E3A34"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="38" fill="#24473E"/><rect x="{x+10}" y="{y+10}" width="{w-20}" height="{h-20}" rx="30" fill="#E7F6E3"/></g>'
+    body+=f'<path d="M{x+10} {y+40} a30 30 0 0 1 30-30 h{w-80} a30 30 0 0 1 30 30 v36 h-{w-20}z" fill="#075E54"/>'
+    body+=f'<circle cx="{x+52}" cy="{y+46}" r="20" fill="{PURPLE}"/>'+T(x+52,y+53,"G",17,"#fff",900,"middle")
+    body+=T(x+84,y+42,"Grahak (demo)",17,"#fff",900)+T(x+84,y+64,"03xx-xxxxxxx · masked",13,"#C8E6C9",700,mono=True)
+    def bubble(bx,by,bw,lines,mine):
+        fill="#DCF8C6" if mine else "#FFFFFF"
+        s=f'<g class="fade" filter="url(#sh)"><rect x="{bx}" y="{by}" width="{bw}" height="{34+len(lines)*22}" rx="16" fill="{fill}"/></g>'
+        for i,ln in enumerate(lines): s+=T(bx+16,by+28+i*22,ln,15,INK,700)
+        if mine: s+=T(bx+bw-14,by+24+len(lines)*22,"✓✓",13,SKY,900,"end")
+        return s
+    body+=bubble(x+170,y+96,240,["Assalamualaikum!","Aap ka order ready hai ✓","Darzi Khata (demo)"],True)
+    body+=bubble(x+30,y+196,210,["Walaikum assalam!","Kal le jaunga, shukriya"],False)
+    body+=bubble(x+170,y+272,240,["Udaar reminder (demo):","balance Rs demo","wasoli jab asani ho"],True)
+    body+=f'<rect x="{x+24}" y="{y+h-58}" width="{w-110}" height="40" rx="20" fill="#fff"/>'+T(x+44,y+h-32,"Message likho… (demo)",13.5,"#7A8A80",700)
+    body+=f'<circle cx="{x+w-48}" cy="{y+h-38}" r="21" fill="{GREEN}"/><path d="M{x+w-56} {y+h-38} h14 M{x+w-48} {y+h-46} l9 8 l-9 8" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+    # side characters + link card
+    body+=character(190,430,0.72)+speech(70,300,"Order ready ✓",GREEN)
+    body+=customer(1006,446,0.66)+speech(900,320,"Kal aa raha hoon",PURPLE)
+    body+=clay(856,560,300,64,"#17332C","#0B201B",18)+T(1006,588,"wa.me/92… (demo link)",16,"#fff",900,"middle",mono=True)+T(1006,610,"0… number → 92… format",13,"#B9D8CE",700,"middle")
+    body+=clay(52,560,276,64,GREEN,DGREEN,18)+T(190,588,"tel: call bhi hai",17,"#fff",900,"middle")+T(190,610,"customers.js quick action",13,"#E9FFD9",700,"middle")
+    body+=T(W/2,676,"demo conversation · no real number, no real customer",16,t["mut"],800,"middle",mono=True)
+    return svg(W,H,body,t,"WhatsApp demo chat: order ready and udaar reminder with masked number")
+
+def receipt_closeup():
+    t=TH["dark"]; W,H=1200,720
+    body=scene_bg(t,W,H)+header(t,"RECEIPT CLOSE-UP · receipt.js","80mm ki parchi, bara scene","Thermal receipt popup via window.printOrderReceipt — every amount demo.")
+    # printer base
+    body+=f'<g filter="url(#sh)"><rect x="360" y="560" width="480" height="86" rx="24" fill="#334155"/><rect x="360" y="560" width="480" height="20" rx="10" fill="#475569"/><rect x="430" y="540" width="340" height="30" rx="12" fill="#1E293B"/><circle cx="788" cy="604" r="10" fill="{GREEN}"/></g>'
+    body+=T(600,620,"thermal printer · demo",16,"#CBD5E1",800,"middle")
+    # giant receipt curling
+    body+=f'''<g class="fade" filter="url(#sh)"><path d="M452 548 V286 q0-34 34-40 q114-18 228 0 q34 6 34 40 v262 l-24 18-24-18-25 18-25-18-25 18-25-18-25 18-25-18-24 18-24-18-25 18-25-18z" fill="#FFFDF4"/>
+    <path d="M452 268 q148-22 296 0" fill="none" stroke="#E8DCC2" stroke-width="5"/></g>'''
+    body+=T(600,300,"DARZI KHATA",27,INK,900,"middle",ls="1")+T(600,328,"80mm · demo receipt",15,"#7A8A80",800,"middle")
+    body+=f'<path d="M486 344 h228" stroke="{INK}" stroke-width="3" stroke-dasharray="8 6"/>'
+    rows=[("Order (demo)","Rs demo"),("Silai","Rs demo"),("Kapra (shop cloth)","Rs demo"),("Advance wasoli","Rs demo"),("Baqi udaar","Rs demo")]
+    for i,(a,b) in enumerate(rows):
+        yy=376+i*34
+        body+=T(492,yy,a,16,INK,700)+T(708,yy,b,16,INK,900,"end",mono=True)
+        body+=f'<path d="M492 {yy+10} h216" stroke="#E3D9C4" stroke-width="2.4"/>'
+    body+=''.join(f'<rect x="{512+j*11}" y="518" width="{3 if j%3 else 6}" height="24" fill="{INK}"/>' for j in range(16))
+    # stamp
+    body+=f'<g transform="translate(802,516) rotate(-14)"><rect x="-86" y="-30" width="172" height="60" rx="12" fill="none" stroke="{GREEN}" stroke-width="6" opacity=".9"/></g>'
+    body+=f'<g transform="translate(802,516) rotate(-14)">'+T(0,8,"PAID · DEMO",22,DGREEN,900,"middle",ls="1")+"</g>"
+    # scissors cut line + coins + character
+    body+=f'<path d="M120 330 h300" stroke="{CORAL}" stroke-width="4" stroke-dasharray="12 9" class="flow"/>'+scissors(108,330,0.9,0)
+    body+=T(270,308,"yahan se kaato ✂ demo",15,t["mut"],900,"middle")
+    for i,(cx,cy) in enumerate([(196,520),(262,566),(150,584)]):
+        body+=f'<g class="float" style="animation-delay:{i*.3}s"><circle cx="{cx}" cy="{cy+5}" r="30" fill="{DSUN}"/><circle cx="{cx}" cy="{cy}" r="30" fill="{SUN}"/><circle cx="{cx}" cy="{cy}" r="21" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/></g>'+T(cx,cy+7,"Rs",16,"#7A5200",900,"middle")
+    body+=character(1002,430,0.7)+speech(884,300,"Parchi ready ✓",GREEN)
+    body+=chai_cup(934,600,0.9)+cat(1046,636,0.62)
+    body+=T(W/2,694,"placeholder shop details in receipt.js are a known gap — see README",16,t["mut"],800,"middle",mono=True)
+    return svg(W,H,body,t,"Giant 80mm thermal receipt with demo lines, barcode and PAID demo stamp")
+
+def eid_rush():
+    t=TH["dark"]; W,H=1400,720
+    body=scene_bg(t,W,H)+header(t,"EID RUSH · ILLUSTRATIVE SCENE","Eid aa gayi, machine garam","Season rush illustrated from the order pipeline — demo board, no real orders.",w=W)
+    # order board
+    body+=card(t,64,232,360,360,28)+T(244,282,"ORDER BOARD · demo",19,t["ink"],900,"middle")
+    for i,(st,c) in enumerate([("Pending",SKY),("Cutting",PURPLE),("Stitching",CORAL),("Finishing",SUN),("Ready",TEAL),("Delivered",GREEN)]):
+        yy=306+i*44
+        body+=clay(92,yy,304,36,c,c,18)+T(116,yy+24,st,15,"#fff",900)+T(372,yy+24,"demo",13,"#fff",800,"end")
+    body+=calendar(500,330,1.15)+T(516,428,"countdown · demo",15,t["mut"],900,"middle")
+    # queue of grahak
+    for i,(qx,qs) in enumerate([(640,0.62),(790,0.58),(930,0.54)]):
+        body+=customer(qx,470,qs)
+    body+=T(786,624,"grahak queue · demo",16,t["mut"],900,"middle")
+    body+=speech(600,300,"Mera suit Eid se pehle!",CORAL)
+    # karigars fast
+    body+=karigar(1086,430,0.66)+machine(1186,466,0.66)
+    body+=karigar(1086,566,0.58)+machine(1176,596,0.58)
+    for i in range(4):
+        body+=f'<path d="M{1010+i*8} {420+i*38} h44" stroke="{SUN}" stroke-width="5" stroke-linecap="round" class="flow"/>'
+    body+=T(1140,352,"silai full speed",17,t["ink"],900,"middle")
+    # chai tray
+    body+=f'<rect x="452" y="540" width="150" height="16" rx="8" fill="url(#wood)"/>'+chai_cup(492,512,0.72)+chai_cup(556,512,0.72)
+    body+=character(300,606,0.40)+cat(1280,660,0.6)
+    body+=T(W/2,696,"illustrative rush · stages verified in orders_v6.js",16,t["mut"],800,"middle",mono=True)
+    return svg(W,H,body,t,"Eid rush scene: order board, customer queue, karigars sewing fast, demo calendar")
+
+def tech_stack():
+    t=TH["dark"]; W,H=1200,680
+    body=scene_bg(t,W,H)+header(t,"TECH STACK · VERIFIED","Clay bricks, asal stack","Only technologies verified in the repository — no invented tools.")
+    bricks=[("HTML","index.html shell",CORAL,DCORAL),("CSS","Claymorphism UI",SKY,DSKY),("JavaScript","88.0% · modules",SUN,DSUN),
+            ("Supabase","PostgreSQL backend",GREEN,DGREEN),("PLpgSQL","balance triggers",TEAL,"#0E9B8F"),("PWA","manifest + sw.js",PURPLE,DPURPLE),
+            ("Vercel","SPA rewrites",INK,"#222222"),("WhatsApp","wa.me + tel: links",GREEN,DGREEN)]
+    for i,(name,role,c,e) in enumerate(bricks):
+        x=64+(i%4)*272; y=238+(i//4)*176
+        body+=f'<g class="fade d{i%3}">'+clay(x,y,248,148,c,e,26)
+        body+=f'<path d="M{x+18} {y+76} h212" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>'
+        body+=T(x+124,y+62,name,27,"#fff",900,"middle")+T(x+124,y+104,role,15.5,"#fff",800,"middle")
+        body+=button4(x+36,y+30,SUN,13)+button4(x+212,y+30,SUN,13)+"</g>"
+    body+=character(112,584,0.38)+customer(1088,596,0.36)+spool(600,606,PURPLE,0.8)
+    body+=T(W/2,650,"zero build step · CDN: @supabase/supabase-js@2 + Google Fonts",16,t["mut"],800,"middle",mono=True)
+    return svg(W,H,body,t,"Verified tech stack clay bricks: HTML CSS JavaScript Supabase PLpgSQL PWA Vercel WhatsApp")
+
+def glossary():
+    t=TH["dark"]; W,H=1200,700
+    body=scene_bg(t,W,H)+header(t,"GLOSSARY · ROMAN URDU","Dukaan ki zubaan, asaan","The words the app actually uses — with plain-English meanings.")
+    words=[("Grahak","customer",SKY,DSKY),("Naap","measurements",SUN,DSUN),("Udaar","credit given",CORAL,DCORAL),("Wasoli","payment received",GREEN,DGREEN),
+           ("Karigar","tailor / worker",TEAL,"#0E9B8F"),("Tankhwah","salary payment",PURPLE,DPURPLE),("Peshgi","advance payment",SKY,DSKY),("Khata","ledger book",GREEN,DGREEN)]
+    for i,(w_,mean,c,e) in enumerate(words):
+        x=64+(i%4)*272; y=238+(i//4)*188
+        body+=f'<g class="fade d{i%3}">'+card(t,x,y,248,160,26)
+        body+=clay(x+54,y+22,140,48,c,e,24)+T(x+124,y+54,w_,20,"#fff",900,"middle")
+        body+=T(x+124,y+106,mean,17,t["ink"],800,"middle")
+        body+=T(x+124,y+134,"app term ✓",13,t["mut"],700,"middle",mono=True)+"</g>"
+    body+=T(W/2,660,"terms verified in source modules · tankhwah/peshgi in karigars.js",16,t["mut"],800,"middle",mono=True)
+    return svg(W,H,body,t,"Roman Urdu glossary: Grahak Naap Udaar Wasoli Karigar Tankhwah Peshgi Khata")
+
+def roadmap():
+    t=TH["dark"]; W,H=1400,680
+    body=scene_bg(t,W,H)+header(t,"ROADMAP · HONEST GAPS AS STOPS","Aglay stitches, saaf saaf","Known gaps from the README as roadmap stops — no dates, no invented promises.",w=W)
+    stops=[("Restore","js/app.js bootstrap",CORAL,DCORAL),("Align paths","css/ + js/ folders",SUN,DSUN),
+           ("Route fix","/grahak/new ek hi",SKY,DSKY),("RLS harden","Supabase policies",PURPLE,DPURPLE),
+           ("Receipt settings","real shop details",TEAL,"#0E9B8F"),("Tests","module checks",GREEN,DGREEN)]
+    body+=f'<path d="M80 470 C 380 380, 700 540, 1020 450 S 1280 410, 1330 460" fill="none" stroke="{t["line"]}" stroke-width="30" stroke-linecap="round" opacity=".55"/>'
+    body+=f'<path d="M80 470 C 380 380, 700 540, 1020 450 S 1280 410, 1330 460" fill="none" stroke="{CREAM}" stroke-width="6" stroke-dasharray="18 15" class="flow" opacity=".85"/>'
+    for i,(title,sub,c,e) in enumerate(stops):
+        x=110+i*212; y=300 if i%2==0 else 486
+        body+=f'<g class="fade d{i%3}">'+card(t,x-96,y,192,118,24)+badge_num(x,y+2,i+1,c,e)
+        body+=T(x,y+52,title,19,t["ink"],900,"middle")+T(x,y+78,sub,13.5,t["mut"],700,"middle",mono=True)
+        body+=f'<path d="M{x} {y+118 if i%2==0 else y} V{452 if i%2==0 else 470}" stroke="{c}" stroke-width="4" stroke-dasharray="7 6" class="flow"/>'
+        body+="</g>"
+    body+=f'<g class="walk">{character(1324,566,0.38)}</g>'+cat(90,610,0.6)
+    body+=T(W/2,650,"stops taken from Known Repository Gaps · order is illustrative",16,t["mut"],800,"middle",mono=True)
+    return svg(W,H,body,t,"Roadmap stitched road: restore bootstrap, align paths, route fix, RLS, receipt settings, tests")
+
 
 if __name__=="__main__":
     for theme in ("dark","light"):
@@ -1299,3 +1499,10 @@ if __name__=="__main__":
     save("docs/assets/diagrams/character-cards.svg",character_cards())
     save("docs/assets/diagrams/isometric-shop.svg",isometric_shop())
     save("docs/assets/diagrams/day-in-shop.svg",day_in_shop())
+    save("docs/assets/diagrams/app-screens.svg",app_screens())
+    save("docs/assets/diagrams/whatsapp-flow.svg",whatsapp_flow())
+    save("docs/assets/diagrams/receipt-closeup.svg",receipt_closeup())
+    save("docs/assets/diagrams/eid-rush.svg",eid_rush())
+    save("docs/assets/diagrams/tech-stack.svg",tech_stack())
+    save("docs/assets/diagrams/glossary.svg",glossary())
+    save("docs/assets/diagrams/roadmap.svg",roadmap())
