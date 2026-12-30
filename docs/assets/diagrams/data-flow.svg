@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 280" width="1120" height="280" role="img" aria-label="Darzi Khata order and ledger data flow">
+  <defs>
+    <marker id="df-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7CFF"/>
+    </marker>
+    <marker id="df-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3DA84E"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="280" rx="18" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
+  <text x="34" y="40" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#2D3436">Core Data Flow — Order Creation to Ledger Balance Sync</text>
+  <text x="34" y="60" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#636E72">Grounded in orders_v6.js, khata.js, receipt.js, and the PL/pgSQL trigger in db_schema.sql</text>
+
+  <!-- Step 1 -->
+  <rect x="34" y="88" width="180" height="122" rx="14" fill="#F0F4FF" stroke="#8BABFF" stroke-width="1.4"/>
+  <circle cx="58" cy="112" r="12" fill="#4F7CFF"/>
+  <text x="58" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="78" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Customer &amp; Naap</text>
+  <text x="50" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#3A5FCC">customers.js</text>
+  <text x="50" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Saves profile (phone</text>
+  <text x="50" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">UNIQUE) &amp; garment</text>
+  <text x="50" y="192" font-family="Inter, sans-serif" font-size="11" fill="#636E72">measurements.</text>
+
+  <!-- Step 2 -->
+  <rect x="252" y="88" width="190" height="122" rx="14" fill="#FFF8F0" stroke="#FF922B" stroke-width="1.4"/>
+  <circle cx="276" cy="112" r="12" fill="#FF922B"/>
+  <text x="276" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="296" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Order Entry</text>
+  <text x="268" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#9A4E0C">orders_v6.js</text>
+  <text x="268" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Assigns karigar, sets</text>
+  <text x="268" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">rates; DB computes</text>
+  <text x="268" y="192" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#9A4E0C">total_amount</text>
+
+  <!-- Step 3 -->
+  <rect x="480" y="88" width="190" height="122" rx="14" fill="#FFE0E0" stroke="#FF6B6B" stroke-width="1.4"/>
+  <circle cx="504" cy="112" r="12" fill="#FF6B6B"/>
+  <text x="504" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="524" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Khata Entry</text>
+  <text x="496" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#C92A2A">khata_entries INSERT</text>
+  <text x="496" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Records debit (udaar)</text>
+  <text x="496" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">or payment received</text>
+  <text x="496" y="192" font-family="Inter, sans-serif" font-size="11" fill="#636E72">(wasoli).</text>
+
+  <!-- Step 4 -->
+  <rect x="708" y="88" width="184" height="122" rx="14" fill="#E5DBFF" stroke="#9775FA" stroke-width="1.4"/>
+  <circle cx="732" cy="112" r="12" fill="#9775FA"/>
+  <text x="732" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="752" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">DB Trigger Sync</text>
+  <text x="724" y="142" font-family="'SFMono-Regular', monospace" font-size="10" fill="#5F3DC4">update_customer_balance()</text>
+  <text x="724" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Updates customers.</text>
+  <text x="724" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">balance &amp; snapshots</text>
+  <text x="724" y="192" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#5F3DC4">balance_after</text>
+
+  <!-- Step 5 -->
+  <rect x="930" y="88" width="156" height="122" rx="14" fill="#D3F9D8" stroke="#51CF66" stroke-width="1.4"/>
+  <circle cx="954" cy="112" r="12" fill="#3DA84E"/>
+  <text x="954" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="974" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Receipt &amp; Share</text>
+  <text x="946" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#2B8A3E">receipt.js</text>
+  <text x="946" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">80mm print popup,</text>
+  <text x="946" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">wa.me message, and</text>
+  <text x="946" y="192" font-family="Inter, sans-serif" font-size="11" fill="#636E72">dashboard_stats view.</text>
+
+  <!-- Arrows -->
+  <line x1="214" y1="149" x2="250" y2="149" stroke="#4F7CFF" stroke-width="2.5" marker-end="url(#df-arrow)"/>
+  <line x1="442" y1="149" x2="478" y2="149" stroke="#4F7CFF" stroke-width="2.5" marker-end="url(#df-arrow)"/>
+  <line x1="670" y1="149" x2="706" y2="149" stroke="#4F7CFF" stroke-width="2.5" marker-end="url(#df-arrow)"/>
+  <line x1="892" y1="149" x2="928" y2="149" stroke="#3DA84E" stroke-width="2.5" marker-end="url(#df-green)"/>
+
+  <!-- Bottom note bar -->
+  <rect x="34" y="230" width="1052" height="30" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="50" y="249" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Order formula in PostgreSQL:  total_amount = (stitching_rate + cloth_rate + other_charges - discount) × quantity  (STORED generated column)</text>
+</svg>

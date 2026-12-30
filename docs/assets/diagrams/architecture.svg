@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Darzi Khata architecture diagram">
+  <defs>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7CFF"/>
+    </marker>
+    <marker id="ar-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3DA84E"/>
+    </marker>
+    <marker id="ar-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC7422"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="460" rx="18" fill="#F8FAFF" stroke="#D6E4FF" stroke-width="1.5"/>
+  <text x="34" y="42" font-family="Inter, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#2D3436">System Architecture — Actual Repository Map</text>
+  <text x="34" y="64" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#636E72">Zero-build Vanilla JS SPA · Static PWA hosting on Vercel · Supabase PostgreSQL backend</text>
+
+  <!-- Column 1: Client Shell & PWA -->
+  <rect x="30" y="92" width="215" height="330" rx="14" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
+  <text x="46" y="118" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#3A5FCC" letter-spacing="0.6">CLIENT SHELL &amp; PWA</text>
+
+  <rect x="46" y="134" width="183" height="52" rx="10" fill="#F0F4FF" stroke="#8BABFF"/>
+  <text x="58" y="156" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#2D3436">index.html</text>
+  <text x="58" y="174" font-family="Inter, sans-serif" font-size="11" fill="#636E72">App shell · 5-tab bottom nav</text>
+
+  <rect x="46" y="198" width="183" height="46" rx="10" fill="#F0F4FF" stroke="#8BABFF"/>
+  <text x="58" y="218" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#2D3436">style.css</text>
+  <text x="58" y="234" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Claymorphism tokens (958 loc)</text>
+
+  <rect x="46" y="256" width="183" height="46" rx="10" fill="#F0F4FF" stroke="#8BABFF"/>
+  <text x="58" y="276" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#2D3436">sw.js + manifest.json</text>
+  <text x="58" y="292" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Network-first cache · darzi-khata-v1</text>
+
+  <rect x="46" y="314" width="183" height="46" rx="10" fill="#FFF0DB" stroke="#FF922B"/>
+  <text x="58" y="334" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#9A4E0C">vercel.json</text>
+  <text x="58" y="350" font-family="Inter, sans-serif" font-size="11" fill="#9A4E0C">SPA rewrite → /index.html</text>
+
+  <rect x="46" y="372" width="183" height="36" rx="8" fill="#FFE0E0" stroke="#FF6B6B" stroke-dasharray="4 3"/>
+  <text x="58" y="394" font-family="'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#C92A2A">⚠ js/app.js missing in repo</text>
+
+  <!-- Column 2: Active Page & Utility Modules -->
+  <rect x="285" y="92" width="320" height="330" rx="14" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
+  <text x="301" y="118" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#3A5FCC" letter-spacing="0.6">PAGE &amp; UTILITY MODULES (JS)</text>
+
+  <!-- 2-col grid inside Column 2 -->
+  <rect x="301" y="134" width="138" height="58" rx="10" fill="#F0F4FF" stroke="#4F7CFF"/>
+  <text x="313" y="156" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">dashboard.js</text>
+  <text x="313" y="175" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">Route: /</text>
+
+  <rect x="451" y="134" width="138" height="58" rx="10" fill="#F0F4FF" stroke="#4F7CFF"/>
+  <text x="463" y="156" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">customers.js</text>
+  <text x="463" y="175" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/grahak · /grahak/:id</text>
+
+  <rect x="301" y="204" width="138" height="58" rx="10" fill="#F0F4FF" stroke="#4F7CFF"/>
+  <text x="313" y="226" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">orders_v6.js</text>
+  <text x="313" y="245" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/orders · /orders/new</text>
+
+  <rect x="451" y="204" width="138" height="58" rx="10" fill="#FFE0E0" stroke="#FF6B6B"/>
+  <text x="463" y="226" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">khata.js</text>
+  <text x="463" y="245" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/khata · /khata/:id</text>
+
+  <rect x="301" y="274" width="138" height="58" rx="10" fill="#E5DBFF" stroke="#9775FA"/>
+  <text x="313" y="296" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">karigars.js</text>
+  <text x="313" y="315" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/karigar · /karigar/:id</text>
+
+  <rect x="451" y="274" width="138" height="58" rx="10" fill="#D3F9D8" stroke="#51CF66"/>
+  <text x="463" y="296" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">reports.js</text>
+  <text x="463" y="315" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">Route: /report</text>
+
+  <rect x="301" y="346" width="288" height="62" rx="10" fill="#FFF8F0" stroke="#FF922B"/>
+  <text x="313" y="368" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">receipt.js  (window.printOrderReceipt)</text>
+  <text x="313" y="387" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">80mm thermal popup · wa.me WhatsApp links</text>
+
+  <!-- Column 3: Supabase Client SDK + DB -->
+  <rect x="645" y="92" width="445" height="330" rx="14" fill="#FFFFFF" stroke="#B2F2BB" stroke-width="1.5"/>
+  <text x="661" y="118" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2B8A3E" letter-spacing="0.6">SUPABASE POSTGRESQL (db_schema.sql)</text>
+
+  <!-- SDK bar -->
+  <rect x="661" y="132" width="413" height="38" rx="9" fill="#D3F9D8" stroke="#51CF66"/>
+  <text x="676" y="155" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#1F6F2E">@supabase/supabase-js@2 (CDN)</text>
+
+  <!-- Tables -->
+  <g font-family="'SFMono-Regular', monospace" font-size="11.2">
+    <rect x="661" y="184" width="130" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="673" y="204" font-weight="700" fill="#2D3436">customers</text>
+    <text x="673" y="219" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">balance · phone UNIQUE</text>
+
+    <rect x="802" y="184" width="130" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="814" y="204" font-weight="700" fill="#2D3436">measurements</text>
+    <text x="814" y="219" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">FK → customers</text>
+
+    <rect x="943" y="184" width="131" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="955" y="204" font-weight="700" fill="#2D3436">karigars</text>
+    <text x="955" y="219" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">specialty · is_active</text>
+
+    <rect x="661" y="238" width="130" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="673" y="258" font-weight="700" fill="#2D3436">orders</text>
+    <text x="673" y="273" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">generated total_amount</text>
+
+    <rect x="802" y="238" width="130" height="44" rx="8" fill="#FFE0E0" stroke="#FF6B6B"/>
+    <text x="814" y="258" font-weight="700" fill="#C92A2A">khata_entries</text>
+    <text x="814" y="273" font-family="Inter, sans-serif" font-size="9.5" fill="#C92A2A">udaar | wasoli</text>
+
+    <rect x="943" y="238" width="131" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="955" y="258" font-weight="700" fill="#2D3436">karigar_payments</text>
+    <text x="955" y="273" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">salary · per_piece</text>
+  </g>
+
+  <!-- Views -->
+  <rect x="661" y="296" width="201" height="46" rx="9" fill="#E6EEFF" stroke="#8BABFF"/>
+  <text x="673" y="316" font-family="'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#3A5FCC">VIEW: dashboard_stats</text>
+  <text x="673" y="332" font-family="Inter, sans-serif" font-size="10" fill="#475569">wasoli · udaar · pending · ready</text>
+
+  <rect x="873" y="296" width="201" height="46" rx="9" fill="#E6EEFF" stroke="#8BABFF"/>
+  <text x="885" y="316" font-family="'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#3A5FCC">VIEW: today_deliveries</text>
+  <text x="885" y="332" font-family="Inter, sans-serif" font-size="10" fill="#475569">delivery_date = current_date</text>
+
+  <!-- Trigger -->
+  <rect x="661" y="356" width="413" height="50" rx="9" fill="#FFF0DB" stroke="#FF922B"/>
+  <text x="676" y="378" font-family="'SFMono-Regular', monospace" font-size="11.2" font-weight="700" fill="#9A4E0C">TRIGGER: on_khata_entry_created (PL/pgSQL)</text>
+  <text x="676" y="395" font-family="Inter, sans-serif" font-size="10.5" fill="#9A4E0C">Auto-updates customers.balance &amp; snapshots khata_entries.balance_after</text>
+
+  <!-- Connecting arrows -->
+  <line x1="245" y1="205" x2="283" y2="205" stroke="#4F7CFF" stroke-width="2.4" marker-end="url(#ar-blue)"/>
+  <line x1="605" y1="151" x2="659" y2="151" stroke="#3DA84E" stroke-width="2.4" marker-end="url(#ar-green)"/>
+  <line x1="605" y1="255" x2="643" y2="255" stroke="#3DA84E" stroke-width="2.4" marker-end="url(#ar-green)"/>
+  <path d="M 867 282 L 867 354" fill="none" stroke="#CC7422" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar-amber)"/>
+</svg>

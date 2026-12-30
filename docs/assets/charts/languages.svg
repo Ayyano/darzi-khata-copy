@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270" role="img" aria-label="Repository language breakdown chart">
+  <rect width="820" height="270" rx="16" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="Inter, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#2D3436">Language Composition (Code Files)</text>
+  <text x="28" y="58" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#636E72">Verified from GitHub repository metrics · Ayyano/darzi-khata-copy (main branch, 20 files total)</text>
+
+  <!-- Stacked horizontal bar (total width 764px, x=28..792) -->
+  <!-- JS 88.0% = 672.32px, CSS 8.2% = 62.65px, PLpgSQL 2.4% = 18.34px, HTML 1.4% = 10.70px -->
+  <g transform="translate(28, 82)">
+    <rect x="0" y="0" width="672.3" height="28" rx="7" fill="#F7DF1E"/>
+    <rect x="668" y="0" width="6" height="28" fill="#F7DF1E"/>
+    <rect x="674.3" y="0" width="60.6" height="28" fill="#4F7CFF"/>
+    <rect x="736.9" y="0" width="16.4" height="28" fill="#9775FA"/>
+    <rect x="755.3" y="0" width="8.7" height="28" rx="4" fill="#FF6B6B"/>
+    <text x="336" y="18.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#2D3436">JavaScript 88.0%</text>
+  </g>
+
+  <!-- Detailed rows -->
+  <g transform="translate(28, 134)" font-family="Inter, -apple-system, sans-serif">
+    <!-- Row 1: JS -->
+    <circle cx="8" cy="8" r="6" fill="#F7DF1E" stroke="#CA8A04" stroke-width="1"/>
+    <text x="24" y="12.5" font-size="13.5" font-weight="700" fill="#2D3436">JavaScript</text>
+    <text x="150" y="12.5" font-family="'SFMono-Regular', monospace" font-size="12.5" font-weight="700" fill="#2D3436">88.0%</text>
+    <text x="235" y="12.5" font-size="12" fill="#636E72">12 files · ~190.5 KB (includes 4 legacy orders*.js iterations)</text>
+
+    <!-- Row 2: CSS -->
+    <circle cx="8" cy="40" r="6" fill="#4F7CFF"/>
+    <text x="24" y="44.5" font-size="13.5" font-weight="700" fill="#2D3436">CSS</text>
+    <text x="150" y="44.5" font-family="'SFMono-Regular', monospace" font-size="12.5" font-weight="700" fill="#2D3436">8.2%</text>
+    <text x="235" y="44.5" font-size="12" fill="#636E72">1 file · 17.8 KB (style.css, 958 lines)</text>
+
+    <!-- Row 3: PLpgSQL -->
+    <circle cx="8" cy="72" r="6" fill="#9775FA"/>
+    <text x="24" y="76.5" font-size="13.5" font-weight="700" fill="#2D3436">PLpgSQL</text>
+    <text x="150" y="76.5" font-family="'SFMono-Regular', monospace" font-size="12.5" font-weight="700" fill="#2D3436">2.4%</text>
+    <text x="235" y="76.5" font-size="12" fill="#636E72">1 file · 5.24 KB (db_schema.sql, 150 lines)</text>
+
+    <!-- Row 4: HTML -->
+    <circle cx="8" cy="104" r="6" fill="#FF6B6B"/>
+    <text x="24" y="108.5" font-size="13.5" font-weight="700" fill="#2D3436">HTML</text>
+    <text x="150" y="108.5" font-family="'SFMono-Regular', monospace" font-size="12.5" font-weight="700" fill="#2D3436">1.4%</text>
+    <text x="235" y="108.5" font-size="12" fill="#636E72">1 file · 3.13 KB (index.html, 89 lines)</text>
+  </g>
+
+  <text x="28" y="256" font-family="Inter, sans-serif" font-size="11" fill="#94A3B8">Excluded from code percentages: README.md (1.74 KB), DEPLOY.md (1.03 KB), manifest.json (494 B), vercel.json (129 B), .gitattributes (66 B).</text>
+</svg>

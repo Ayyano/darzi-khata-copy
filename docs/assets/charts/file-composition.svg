@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 568" width="880" height="568" role="img" aria-label="Exact file size composition for all 20 root files">
+  <rect width="880" height="568" rx="18" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#2D3436">Measured File Size Composition (All 20 Root Files)</text>
+  <text x="28" y="58" font-family="Inter, -apple-system, sans-serif" font-size="12" fill="#636E72">Verified directly from GitHub blob headers · Note that 4 legacy orders*.js files account for ~104 KB (~47% of repo size)</text>
+
+  <!-- Legend -->
+  <g transform="translate(28, 72)" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#4F7CFF"/><text x="15" y="9">Active JS</text>
+    <rect x="82" y="0" width="10" height="10" rx="2" fill="#FF6B6B"/><text x="97" y="9">Khata JS</text>
+    <rect x="160" y="0" width="10" height="10" rx="2" fill="#51CF66"/><text x="175" y="9">Reports JS</text>
+    <rect x="248" y="0" width="10" height="10" rx="2" fill="#9775FA"/><text x="263" y="9">CSS</text>
+    <rect x="304" y="0" width="10" height="10" rx="2" fill="#FF922B"/><text x="319" y="9">SQL/PLpgSQL</text>
+    <rect x="406" y="0" width="10" height="10" rx="2" fill="#F59E0B"/><text x="421" y="9">HTML</text>
+    <rect x="470" y="0" width="10" height="10" rx="2" fill="#CBD5E1"/><text x="485" y="9">Legacy orders*.js</text>
+    <rect x="600" y="0" width="10" height="10" rx="2" fill="#94A3B8"/><text x="615" y="9">Docs/Config</text>
+  </g>
+
+  <text x="152" y="104" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">orders_v5.js</text>
+  <rect x="162" y="94" width="590.0" height="13" rx="4" fill="#CBD5E1"/>
+  <text x="760.0" y="104" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">26.50 KB (legacy)</text>
+  <text x="152" y="126" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">orders_v3.js</text>
+  <rect x="162" y="116" width="585.5" height="13" rx="4" fill="#CBD5E1"/>
+  <text x="755.5" y="126" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">26.30 KB (legacy)</text>
+  <text x="152" y="148" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">orders_v4.js</text>
+  <rect x="162" y="138" width="585.5" height="13" rx="4" fill="#CBD5E1"/>
+  <text x="755.5" y="148" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">26.30 KB (legacy)</text>
+  <text x="152" y="170" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">orders.js</text>
+  <rect x="162" y="160" width="554.4" height="13" rx="4" fill="#CBD5E1"/>
+  <text x="724.4" y="170" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">24.90 KB (legacy)</text>
+  <text x="152" y="192" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">orders_v6.js</text>
+  <rect x="162" y="182" width="529.9" height="13" rx="4" fill="#4F7CFF"/>
+  <text x="699.9" y="192" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">23.80 KB</text>
+  <text x="152" y="214" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">customers.js</text>
+  <rect x="162" y="204" width="411.9" height="13" rx="4" fill="#4F7CFF"/>
+  <text x="581.9" y="214" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">18.50 KB</text>
+  <text x="152" y="236" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">style.css</text>
+  <rect x="162" y="226" width="396.3" height="13" rx="4" fill="#9775FA"/>
+  <text x="566.3" y="236" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">17.80 KB</text>
+  <text x="152" y="258" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">khata.js</text>
+  <rect x="162" y="248" width="318.4" height="13" rx="4" fill="#FF6B6B"/>
+  <text x="488.4" y="258" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">14.30 KB</text>
+  <text x="152" y="280" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">karigars.js</text>
+  <rect x="162" y="270" width="247.1" height="13" rx="4" fill="#4F7CFF"/>
+  <text x="417.1" y="280" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">11.10 KB</text>
+  <text x="152" y="302" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">reports.js</text>
+  <rect x="162" y="292" width="158.3" height="13" rx="4" fill="#51CF66"/>
+  <text x="328.3" y="302" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">7.11 KB</text>
+  <text x="152" y="324" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">dashboard.js</text>
+  <rect x="162" y="314" width="150.3" height="13" rx="4" fill="#4F7CFF"/>
+  <text x="320.3" y="324" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">6.75 KB</text>
+  <text x="152" y="346" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">db_schema.sql</text>
+  <rect x="162" y="336" width="116.7" height="13" rx="4" fill="#FF922B"/>
+  <text x="286.7" y="346" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">5.24 KB</text>
+  <text x="152" y="368" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">receipt.js</text>
+  <rect x="162" y="358" width="96.6" height="13" rx="4" fill="#4F7CFF"/>
+  <text x="266.6" y="368" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">4.34 KB</text>
+  <text x="152" y="390" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">index.html</text>
+  <rect x="162" y="380" width="69.7" height="13" rx="4" fill="#F59E0B"/>
+  <text x="239.7" y="390" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">3.13 KB</text>
+  <text x="152" y="412" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">README.md</text>
+  <rect x="162" y="402" width="38.7" height="13" rx="4" fill="#94A3B8"/>
+  <text x="208.7" y="412" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">1.74 KB</text>
+  <text x="152" y="434" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">DEPLOY.md</text>
+  <rect x="162" y="424" width="22.9" height="13" rx="4" fill="#94A3B8"/>
+  <text x="192.9" y="434" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">1.03 KB</text>
+  <text x="152" y="456" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">sw.js</text>
+  <rect x="162" y="446" width="13.2" height="13" rx="4" fill="#4F7CFF"/>
+  <text x="183.2" y="456" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">595 B</text>
+  <text x="152" y="478" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">manifest.json</text>
+  <rect x="162" y="468" width="11.0" height="13" rx="4" fill="#94A3B8"/>
+  <text x="181.0" y="478" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">494 B</text>
+  <text x="152" y="500" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">vercel.json</text>
+  <rect x="162" y="490" width="2.9" height="13" rx="4" fill="#94A3B8"/>
+  <text x="172.9" y="500" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">129 B</text>
+  <text x="152" y="522" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="11" fill="#2D3436">.gitattributes</text>
+  <rect x="162" y="512" width="2.5" height="13" rx="4" fill="#94A3B8"/>
+  <text x="172.5" y="522" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">66 B</text>
+
+  <text x="28" y="550" font-family="Inter, sans-serif" font-size="10.5" fill="#94A3B8">Total measured size across 20 files: ~220.1 KB · Active JS (8 files excl. legacy orders*.js): ~86.5 KB.</text>
+</svg>
