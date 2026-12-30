@@ -1,128 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Darzi Khata architecture diagram">
-  <defs>
-    <marker id="ar-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7CFF"/>
-    </marker>
-    <marker id="ar-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3DA84E"/>
-    </marker>
-    <marker id="ar-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC7422"/>
-    </marker>
-  </defs>
-
-  <rect width="1120" height="460" rx="18" fill="#F8FAFF" stroke="#D6E4FF" stroke-width="1.5"/>
-  <text x="34" y="42" font-family="Inter, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#2D3436">System Architecture — Actual Repository Map</text>
-  <text x="34" y="64" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#636E72">Zero-build Vanilla JS SPA · Static PWA hosting on Vercel · Supabase PostgreSQL backend</text>
-
-  <!-- Column 1: Client Shell & PWA -->
-  <rect x="30" y="92" width="215" height="330" rx="14" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
-  <text x="46" y="118" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#3A5FCC" letter-spacing="0.6">CLIENT SHELL &amp; PWA</text>
-
-  <rect x="46" y="134" width="183" height="52" rx="10" fill="#F0F4FF" stroke="#8BABFF"/>
-  <text x="58" y="156" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#2D3436">index.html</text>
-  <text x="58" y="174" font-family="Inter, sans-serif" font-size="11" fill="#636E72">App shell · 5-tab bottom nav</text>
-
-  <rect x="46" y="198" width="183" height="46" rx="10" fill="#F0F4FF" stroke="#8BABFF"/>
-  <text x="58" y="218" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#2D3436">style.css</text>
-  <text x="58" y="234" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Claymorphism tokens (958 loc)</text>
-
-  <rect x="46" y="256" width="183" height="46" rx="10" fill="#F0F4FF" stroke="#8BABFF"/>
-  <text x="58" y="276" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#2D3436">sw.js + manifest.json</text>
-  <text x="58" y="292" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Network-first cache · darzi-khata-v1</text>
-
-  <rect x="46" y="314" width="183" height="46" rx="10" fill="#FFF0DB" stroke="#FF922B"/>
-  <text x="58" y="334" font-family="'SFMono-Regular', monospace" font-size="12" font-weight="700" fill="#9A4E0C">vercel.json</text>
-  <text x="58" y="350" font-family="Inter, sans-serif" font-size="11" fill="#9A4E0C">SPA rewrite → /index.html</text>
-
-  <rect x="46" y="372" width="183" height="36" rx="8" fill="#FFE0E0" stroke="#FF6B6B" stroke-dasharray="4 3"/>
-  <text x="58" y="394" font-family="'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#C92A2A">⚠ js/app.js missing in repo</text>
-
-  <!-- Column 2: Active Page & Utility Modules -->
-  <rect x="285" y="92" width="320" height="330" rx="14" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
-  <text x="301" y="118" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#3A5FCC" letter-spacing="0.6">PAGE &amp; UTILITY MODULES (JS)</text>
-
-  <!-- 2-col grid inside Column 2 -->
-  <rect x="301" y="134" width="138" height="58" rx="10" fill="#F0F4FF" stroke="#4F7CFF"/>
-  <text x="313" y="156" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">dashboard.js</text>
-  <text x="313" y="175" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">Route: /</text>
-
-  <rect x="451" y="134" width="138" height="58" rx="10" fill="#F0F4FF" stroke="#4F7CFF"/>
-  <text x="463" y="156" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">customers.js</text>
-  <text x="463" y="175" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/grahak · /grahak/:id</text>
-
-  <rect x="301" y="204" width="138" height="58" rx="10" fill="#F0F4FF" stroke="#4F7CFF"/>
-  <text x="313" y="226" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">orders_v6.js</text>
-  <text x="313" y="245" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/orders · /orders/new</text>
-
-  <rect x="451" y="204" width="138" height="58" rx="10" fill="#FFE0E0" stroke="#FF6B6B"/>
-  <text x="463" y="226" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">khata.js</text>
-  <text x="463" y="245" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/khata · /khata/:id</text>
-
-  <rect x="301" y="274" width="138" height="58" rx="10" fill="#E5DBFF" stroke="#9775FA"/>
-  <text x="313" y="296" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">karigars.js</text>
-  <text x="313" y="315" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">/karigar · /karigar/:id</text>
-
-  <rect x="451" y="274" width="138" height="58" rx="10" fill="#D3F9D8" stroke="#51CF66"/>
-  <text x="463" y="296" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">reports.js</text>
-  <text x="463" y="315" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">Route: /report</text>
-
-  <rect x="301" y="346" width="288" height="62" rx="10" fill="#FFF8F0" stroke="#FF922B"/>
-  <text x="313" y="368" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#2D3436">receipt.js  (window.printOrderReceipt)</text>
-  <text x="313" y="387" font-family="Inter, sans-serif" font-size="10.5" fill="#636E72">80mm thermal popup · wa.me WhatsApp links</text>
-
-  <!-- Column 3: Supabase Client SDK + DB -->
-  <rect x="645" y="92" width="445" height="330" rx="14" fill="#FFFFFF" stroke="#B2F2BB" stroke-width="1.5"/>
-  <text x="661" y="118" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#2B8A3E" letter-spacing="0.6">SUPABASE POSTGRESQL (db_schema.sql)</text>
-
-  <!-- SDK bar -->
-  <rect x="661" y="132" width="413" height="38" rx="9" fill="#D3F9D8" stroke="#51CF66"/>
-  <text x="676" y="155" font-family="'SFMono-Regular', monospace" font-size="11.5" font-weight="700" fill="#1F6F2E">@supabase/supabase-js@2 (CDN)</text>
-
-  <!-- Tables -->
-  <g font-family="'SFMono-Regular', monospace" font-size="11.2">
-    <rect x="661" y="184" width="130" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="673" y="204" font-weight="700" fill="#2D3436">customers</text>
-    <text x="673" y="219" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">balance · phone UNIQUE</text>
-
-    <rect x="802" y="184" width="130" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="814" y="204" font-weight="700" fill="#2D3436">measurements</text>
-    <text x="814" y="219" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">FK → customers</text>
-
-    <rect x="943" y="184" width="131" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="955" y="204" font-weight="700" fill="#2D3436">karigars</text>
-    <text x="955" y="219" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">specialty · is_active</text>
-
-    <rect x="661" y="238" width="130" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="673" y="258" font-weight="700" fill="#2D3436">orders</text>
-    <text x="673" y="273" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">generated total_amount</text>
-
-    <rect x="802" y="238" width="130" height="44" rx="8" fill="#FFE0E0" stroke="#FF6B6B"/>
-    <text x="814" y="258" font-weight="700" fill="#C92A2A">khata_entries</text>
-    <text x="814" y="273" font-family="Inter, sans-serif" font-size="9.5" fill="#C92A2A">udaar | wasoli</text>
-
-    <rect x="943" y="238" width="131" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="955" y="258" font-weight="700" fill="#2D3436">karigar_payments</text>
-    <text x="955" y="273" font-family="Inter, sans-serif" font-size="9.5" fill="#636E72">salary · per_piece</text>
-  </g>
-
-  <!-- Views -->
-  <rect x="661" y="296" width="201" height="46" rx="9" fill="#E6EEFF" stroke="#8BABFF"/>
-  <text x="673" y="316" font-family="'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#3A5FCC">VIEW: dashboard_stats</text>
-  <text x="673" y="332" font-family="Inter, sans-serif" font-size="10" fill="#475569">wasoli · udaar · pending · ready</text>
-
-  <rect x="873" y="296" width="201" height="46" rx="9" fill="#E6EEFF" stroke="#8BABFF"/>
-  <text x="885" y="316" font-family="'SFMono-Regular', monospace" font-size="11" font-weight="700" fill="#3A5FCC">VIEW: today_deliveries</text>
-  <text x="885" y="332" font-family="Inter, sans-serif" font-size="10" fill="#475569">delivery_date = current_date</text>
-
-  <!-- Trigger -->
-  <rect x="661" y="356" width="413" height="50" rx="9" fill="#FFF0DB" stroke="#FF922B"/>
-  <text x="676" y="378" font-family="'SFMono-Regular', monospace" font-size="11.2" font-weight="700" fill="#9A4E0C">TRIGGER: on_khata_entry_created (PL/pgSQL)</text>
-  <text x="676" y="395" font-family="Inter, sans-serif" font-size="10.5" fill="#9A4E0C">Auto-updates customers.balance &amp; snapshots khata_entries.balance_after</text>
-
-  <!-- Connecting arrows -->
-  <line x1="245" y1="205" x2="283" y2="205" stroke="#4F7CFF" stroke-width="2.4" marker-end="url(#ar-blue)"/>
-  <line x1="605" y1="151" x2="659" y2="151" stroke="#3DA84E" stroke-width="2.4" marker-end="url(#ar-green)"/>
-  <line x1="605" y1="255" x2="643" y2="255" stroke="#3DA84E" stroke-width="2.4" marker-end="url(#ar-green)"/>
-  <path d="M 867 282 L 867 354" fill="none" stroke="#CC7422" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar-amber)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="Architecture: PWA phone to JS modules to Supabase PostgreSQL">
+<title>Architecture: PWA phone to JS modules to Supabase PostgreSQL</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B201B"/><stop offset="1" stop-color="#131F24"/></linearGradient>
+<linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14D4C4" stop-opacity=".55"/><stop offset=".5" stop-color="#CE82FF" stop-opacity=".35"/><stop offset="1" stop-color="#FFC800" stop-opacity=".45"/></linearGradient>
+<linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58CC02"/><stop offset=".55" stop-color="#14D4C4"/><stop offset="1" stop-color="#1CB0F6"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A52"/><stop offset=".5" stop-color="#9A683A"/><stop offset="1" stop-color="#7A4E28"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEBFF"/><stop offset=".55" stop-color="#6FC7E8"/><stop offset="1" stop-color="#2E8FB8"/></linearGradient>
+<radialGradient id="bulbGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC800" stop-opacity=".55"/><stop offset="1" stop-color="#FFC800" stop-opacity="0"/></radialGradient>
+<linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9AE"/><stop offset=".55" stop-color="#F2B880"/><stop offset="1" stop-color="#D98E56"/></linearGradient>
+<linearGradient id="clothSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".20"/></linearGradient>
+<linearGradient id="evening" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A5E"/><stop offset=".55" stop-color="#7A3B6E"/><stop offset="1" stop-color="#FF9A5A"/></linearGradient>
+<radialGradient id="mesh1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#14D4C4" stop-opacity=".20"/><stop offset="1" stop-color="#14D4C4" stop-opacity="0"/></radialGradient>
+<radialGradient id="mesh2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#CE82FF" stop-opacity=".18"/><stop offset="1" stop-color="#CE82FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="mesh3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC800" stop-opacity=".16"/><stop offset="1" stop-color="#FFC800" stop-opacity="0"/></radialGradient>
+<linearGradient id="awning" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58CC02"/><stop offset=".5" stop-color="#8BE84D"/><stop offset="1" stop-color="#46A302"/></linearGradient>
+<pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#FFF6E9" opacity=".07"/><circle cx="10" cy="10" r="1.6" fill="#FFF6E9" opacity=".07"/></pattern>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".28"/></filter>
+<filter id="glowf" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<style>
+text{font-family:ui-rounded,'SF Pro Rounded',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.fade{animation:fadeUp .9s ease-out both} .d1{animation-delay:.12s} .d2{animation-delay:.24s} .d3{animation-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.float{animation:float 3.6s ease-in-out infinite} .float2{animation:float 4.4s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.flow{stroke-dasharray:9 8;animation:dash 1.1s linear infinite} @keyframes dash{to{stroke-dashoffset:-17}}
+.tw{animation:tw 2.4s ease-in-out infinite} @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.bob{animation:bob 2.2s ease-in-out infinite} @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.blink{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
+.spin{transform-origin:center;transform-box:fill-box;animation:spin 14s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
+.press{animation:press 2.8s ease-in-out infinite} @keyframes press{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.needle{animation:needle .55s ease-in-out infinite} @keyframes needle{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.glowPulse{animation:glowPulse 2.6s ease-in-out infinite} @keyframes glowPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.pop{transform-box:fill-box;transform-origin:20% 100%;animation:pop 3.2s ease-in-out infinite} @keyframes pop{0%,18%{transform:scale(.6);opacity:0}30%,82%{transform:scale(1);opacity:1}94%,100%{transform:scale(.85);opacity:0}}
+.eye{transform-box:fill-box;transform-origin:center;animation:eyeBlink 4.6s ease-in-out infinite} @keyframes eyeBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.coinDrop{animation:coinDrop 2.8s ease-in infinite} @keyframes coinDrop{0%{transform:translateY(-26px);opacity:0}25%{opacity:1}75%{transform:translateY(30px);opacity:1}100%{transform:translateY(44px);opacity:0}}
+.walk{animation:walk 1.1s ease-in-out infinite} @keyframes walk{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
+.steam{animation:steam 2.2s ease-out infinite} @keyframes steam{0%{transform:translateY(4px);opacity:0}40%{opacity:.9}100%{transform:translateY(-12px);opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.8s ease-in-out infinite} @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.neon{animation:neon 2.8s ease-in-out infinite} @keyframes neon{0%,100%{opacity:.35}50%{opacity:.95}}
+.rick{animation:rick 9s ease-in-out infinite} @keyframes rick{0%,100%{transform:translateX(0)}50%{transform:translateX(46px)}}
+.bird{animation:bird 5s ease-in-out infinite} @keyframes bird{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-10px)}}
+.trail{animation:trail 1.8s ease-in-out infinite} @keyframes trail{0%,100%{opacity:.15;transform:translateY(3px)}50%{opacity:1;transform:translateY(-4px)}}
+.packet{animation:packet 3s ease-in-out infinite} @keyframes packet{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(512px,-14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></defs>
+<rect width="1200" height="680" rx="36" fill="url(#bg)"/><rect width="1200" height="680" rx="36" fill="url(#weave)"/>
+<ellipse cx="192" cy="136" rx="408" ry="286" fill="url(#mesh1)"/><ellipse cx="1032" cy="163" rx="384" ry="272" fill="url(#mesh2)"/><ellipse cx="624" cy="598" rx="480" ry="231" fill="url(#mesh3)"/><rect x="0" y="490" width="1200" height="190" fill="#17332C" opacity=".55"/>
+    <path d="M0 490 H1200" stroke="#2E5A4E" stroke-width="4" opacity=".6"/><path d="M120 0 V490" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M280 0 V490" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M440 0 V490" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M600 0 V490" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M760 0 V490" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M920 0 V490" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M1080 0 V490" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><polygon points="744,0 984,0 660,680 360,680" fill="#FFE58A" opacity=".07"/><polygon points="1032,0 1200,0 936,680 744,680" fill="#BDEBFF" opacity=".06"/>
+    <ellipse cx="600.0" cy="654" rx="432" ry="20" fill="#FF4B4B" opacity=".08"/>
+    <ellipse cx="600.0" cy="654" rx="324" ry="13" fill="none" stroke="#FFC800" stroke-width="3" stroke-dasharray="9 8" opacity=".4"/><g filter="url(#sh)"><rect x="56" y="47" width="295.12" height="40" rx="20" fill="#46A302"/><rect x="56" y="40" width="295.12" height="40" rx="20" fill="#58CC02"/><rect x="66" y="46" width="275.12" height="10.4" rx="12" fill="#fff" opacity=".17"/></g><text x="203.56" y="67" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">ARCHITECTURE · ISOMETRIC</text><text x="56" y="140" font-size="54" font-weight="900" fill="#FFF6E9" letter-spacing="-0.5">Phone in hand, Postgres in cloud</text><path d="M58 158 h476" stroke="url(#title)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 9" class="flow"/><text x="56" y="192" font-size="22" font-weight="700" fill="#B9D8CE">Zero-build PWA front end; Supabase triggers keep the khata honest.</text><circle class="tw" style="animation-delay:0.0s" cx="1120" cy="66" r="5" fill="#58CC02"/><circle class="tw" style="animation-delay:0.35s" cx="1064" cy="104" r="4" fill="#FFC800"/><circle class="tw" style="animation-delay:0.7s" cx="1148" cy="132" r="4" fill="#1CB0F6"/><path d="M70 592 L560 520 L1130 592 L640 656Z" fill="#17332C" opacity=".55"/><g transform="translate(66,540) scale(0.85)"><ellipse cx="0" cy="52" rx="34" ry="7" fill="#000" opacity=".2"/><path d="M0 0 q-26 -60 -44 -45" fill="none" stroke="#58CC02" stroke-width="8" stroke-linecap="round"/><path d="M0 0 q-13 -47 -22 -52" fill="none" stroke="#58CC02" stroke-width="8" stroke-linecap="round"/><path d="M0 0 q0 -34 0 -58" fill="none" stroke="#58CC02" stroke-width="8" stroke-linecap="round"/><path d="M0 0 q13 -47 22 -52" fill="none" stroke="#58CC02" stroke-width="8" stroke-linecap="round"/><path d="M0 0 q26 -60 44 -45" fill="none" stroke="#58CC02" stroke-width="8" stroke-linecap="round"/><path d="M-26 6 h52 l-7 44 h-38z" fill="#C65D3B"/><rect x="-29" y="-2" width="58" height="14" rx="6" fill="#E07B52"/></g><rect x="36" y="596" width="300" height="32" rx="10" fill="#334155"/><path d="M48 612 h276" stroke="#FFC800" stroke-width="5" stroke-dasharray="18 14"/><g opacity=".95"><rect x="760" y="196" width="52" height="64" rx="10" fill="#DCE9F0"/><rect x="824" y="178" width="62" height="82" rx="10" fill="#FFFFFF"/><rect x="898" y="202" width="48" height="58" rx="10" fill="#DCE9F0"/></g><rect x="772" y="210" width="9" height="12" rx="2" fill="#1CB0F6"/><rect x="788" y="210" width="9" height="12" rx="2" fill="#FFC800"/><rect x="804" y="210" width="9" height="12" rx="2" fill="#1CB0F6"/><rect x="772" y="232" width="9" height="12" rx="2" fill="#FFC800"/><rect x="788" y="232" width="9" height="12" rx="2" fill="#1CB0F6"/><rect x="804" y="232" width="9" height="12" rx="2" fill="#FFC800"/><rect x="838" y="192" width="10" height="13" rx="2" fill="#FFC800"/><rect x="855" y="192" width="10" height="13" rx="2" fill="#1CB0F6"/><rect x="872" y="192" width="10" height="13" rx="2" fill="#FFC800"/><rect x="838" y="216" width="10" height="13" rx="2" fill="#1CB0F6"/><rect x="855" y="216" width="10" height="13" rx="2" fill="#FFC800"/><rect x="872" y="216" width="10" height="13" rx="2" fill="#1CB0F6"/><ellipse cx="185" cy="586" rx="120" ry="16" fill="#000" opacity=".22"/><g transform="translate(90,238) scale(0.8260869565217391)" class="float" filter="url(#sh)">
+    <rect x="0" y="10" width="230" height="400" rx="40" fill="#1E3A34"/>
+    <rect x="0" y="0" width="230" height="400" rx="40" fill="#24473E"/>
+    <rect x="4" y="4" width="222" height="392" rx="36" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+    <rect x="10" y="10" width="210" height="380" rx="32" fill="#F4FBF2"/>
+    <rect x="10" y="10" width="210" height="92" rx="32" fill="#58CC02"/>
+    <rect x="10" y="72" width="210" height="30" fill="#58CC02"/>
+    <path d="M10 62 q60-26 110 0 q55 24 100 2 v38 h-210z" fill="#fff" opacity=".14"/>
+    <rect x="81" y="18" width="68" height="9" rx="4.5" fill="#17332C" opacity=".55"/>
+    <circle cx="44" cy="62" r="19" fill="#FFC800"/><circle cx="44" cy="56" r="8" fill="#F2B880"/>
+    <path d="M30 78 q14-13 28 0z" fill="#46A302"/><path d="M36 50 q8-7 16 0" stroke="#28465C" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="72" y="58" font-size="21" font-weight="900" fill="#fff">Darzi Khata</text><text x="72" y="82" font-size="13" font-weight="800" fill="#E9FFD9">درزی کھاتا · demo UI</text>
+    <rect x="18" y="112" width="194" height="38" rx="19" fill="#FFFFFF"/>
+    <circle cx="42" cy="131" r="8" fill="none" stroke="#7A8A80" stroke-width="3.4"/>
+    <path d="M48 137 l7 7" stroke="#7A8A80" stroke-width="3.4" stroke-linecap="round"/>
+    <text x="64" y="138" font-size="14.5" font-weight="700" fill="#7A8A80">Grahak dhundo…</text>
+    <g filter="url(#sh)"><rect x="18" y="173" width="194" height="50" rx="16" fill="#D8E2DC"/><rect x="18" y="166" width="194" height="50" rx="16" fill="#FFFFFF"/><rect x="28" y="172" width="174" height="13.0" rx="8" fill="#fff" opacity=".17"/></g><circle cx="46" cy="191" r="14" fill="#58CC02"/><ellipse cx="41" cy="186" rx="5" ry="3" fill="#fff" opacity=".55"/><text x="72" y="189" font-size="15.5" font-weight="900" fill="#3C3C3C">Aaj Ki Wasoli</text><text x="72" y="208" font-size="12.5" font-weight="700" fill="#7A8A80">Rs demo</text><g filter="url(#sh)"><rect x="18" y="233" width="194" height="50" rx="16" fill="#D8E2DC"/><rect x="18" y="226" width="194" height="50" rx="16" fill="#FFFFFF"/><rect x="28" y="232" width="174" height="13.0" rx="8" fill="#fff" opacity=".17"/></g><circle cx="46" cy="251" r="14" fill="#FF4B4B"/><ellipse cx="41" cy="246" rx="5" ry="3" fill="#fff" opacity=".55"/><text x="72" y="249" font-size="15.5" font-weight="900" fill="#3C3C3C">Total Udaar</text><text x="72" y="268" font-size="12.5" font-weight="700" fill="#7A8A80">ledger</text>
+    <g filter="url(#sh)"><rect x="18" y="293" width="194" height="26" rx="13" fill="#D8E2DC"/><rect x="18" y="286" width="194" height="26" rx="13" fill="#FFFFFF"/><rect x="28" y="292" width="174" height="9" rx="6" fill="#fff" opacity=".17"/></g>
+    <rect x="26" y="294" width="118" height="10" rx="5" fill="#14D4C4"/>
+    <circle cx="34" cy="299" r="4" fill="#fff" opacity=".85"/><circle cx="60" cy="299" r="4" fill="#fff" opacity=".85"/><circle cx="86" cy="299" r="4" fill="#fff" opacity=".85"/><circle cx="112" cy="299" r="4" fill="#fff" opacity=".85"/><circle cx="138" cy="299" r="4" fill="#fff" opacity=".85"/>
+    <text x="204" y="303" font-size="12.5" font-weight="900" fill="#3C3C3C" text-anchor="end">4/6</text>
+    <rect x="10" y="320" width="210" height="70" rx="26" fill="#24473E"/><rect x="14.0" y="326" width="37.2" height="60" rx="16" fill="#fff" opacity=".14"/><circle cx="32.6" cy="346" r="13" fill="#58CC02"/><ellipse cx="28.6" cy="341" rx="4.5" ry="2.6" fill="#fff" opacity=".55"/><path d="M-8 2 L0 -8 L8 2 M-5 0 V8 H5 V0" transform="translate(32.6,346)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="32.6" y="378" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Home</text><circle cx="73.80000000000001" cy="346" r="13" fill="#1CB0F6"/><ellipse cx="69.80000000000001" cy="341" rx="4.5" ry="2.6" fill="#fff" opacity=".55"/><path d="M0 -8 a5 5 0 1 1 0 10 a5 5 0 1 1 0-10 M-8 10 q3-7 8-7 q5 0 8 7" transform="translate(73.80000000000001,346)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="73.80000000000001" y="378" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Grahak</text><circle cx="115.0" cy="346" r="13" fill="#FFC800"/><ellipse cx="111.0" cy="341" rx="4.5" ry="2.6" fill="#fff" opacity=".55"/><path d="M-3 -3 L9 -9 M-3 3 L9 9 M-7 -6 a3.4 3.4 0 1 1 0 6.8 a3.4 3.4 0 1 1 0-6.8 M-7 0 a3.4 3.4 0 1 1 0 6.8 a3.4 3.4 0 1 1 0-6.8" transform="translate(115.0,346)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="115.0" y="378" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Orders</text><circle cx="156.20000000000002" cy="346" r="13" fill="#CE82FF"/><ellipse cx="152.20000000000002" cy="341" rx="4.5" ry="2.6" fill="#fff" opacity=".55"/><path d="M-7 -9 H7 V9 H-7 Z M-3 -4 H3 M-3 1 H3" transform="translate(156.20000000000002,346)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="156.20000000000002" y="378" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Khata</text><circle cx="197.4" cy="346" r="13" fill="#FF4B4B"/><ellipse cx="193.4" cy="341" rx="4.5" ry="2.6" fill="#fff" opacity=".55"/><path d="M-8 9 V1 M0 9 V-7 M8 9 V-2" transform="translate(197.4,346)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="197.4" y="378" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">Report</text></g><path d="M286 292 C 470 196, 700 196, 812 262" fill="none" stroke="#14D4C4" stroke-width="5" stroke-dasharray="11 9" class="flow" filter="url(#glowf)"/><g class="packet"><circle cx="300" cy="288" r="13" fill="#FFC800" filter="url(#glowf)"/></g><text x="300" y="267" font-size="10" font-weight="900" fill="#7A5200" text-anchor="middle"></text><g opacity=".92"><ellipse cx="800" cy="262" rx="86" ry="42" fill="#EAF6FF"/>
+    <ellipse cx="920" cy="232" rx="110" ry="52" fill="#FFFFFF"/>
+    <ellipse cx="1046" cy="262" rx="86" ry="42" fill="#EAF6FF"/></g><text x="185" y="588" font-size="18" font-weight="900" fill="#FFF6E9" text-anchor="middle">PWA · 5 tabs</text><rect x="392" y="260" width="270" height="62" rx="20" fill="#000" opacity=".28"/><g filter="url(#sh)"><rect x="380" y="255" width="270" height="62" rx="20" fill="#46A302"/><rect x="380" y="248" width="270" height="62" rx="20" fill="#58CC02"/><rect x="390" y="254" width="250" height="16.12" rx="12" fill="#fff" opacity=".17"/></g><text x="515" y="288" font-size="20" font-weight="900" fill="#fff" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">dashboard.js</text><path d="M292 300 C 330 300, 340 279, 372 279" fill="none" stroke="#58CC02" stroke-width="5" class="flow"/><rect x="392" y="342" width="270" height="62" rx="20" fill="#000" opacity=".28"/><g filter="url(#sh)"><rect x="380" y="337" width="270" height="62" rx="20" fill="#1899D6"/><rect x="380" y="330" width="270" height="62" rx="20" fill="#1CB0F6"/><rect x="390" y="336" width="250" height="16.12" rx="12" fill="#fff" opacity=".17"/></g><text x="515" y="370" font-size="20" font-weight="900" fill="#fff" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">customers.js</text><path d="M292 360 C 330 360, 340 361, 372 361" fill="none" stroke="#1CB0F6" stroke-width="5" class="flow"/><rect x="392" y="424" width="270" height="62" rx="20" fill="#000" opacity=".28"/><g filter="url(#sh)"><rect x="380" y="419" width="270" height="62" rx="20" fill="#D33131"/><rect x="380" y="412" width="270" height="62" rx="20" fill="#FF4B4B"/><rect x="390" y="418" width="250" height="16.12" rx="12" fill="#fff" opacity=".17"/></g><text x="515" y="452" font-size="20" font-weight="900" fill="#fff" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">orders_v6.js</text><path d="M292 420 C 330 420, 340 443, 372 443" fill="none" stroke="#FF4B4B" stroke-width="5" class="flow"/><rect x="392" y="506" width="270" height="62" rx="20" fill="#000" opacity=".28"/><g filter="url(#sh)"><rect x="380" y="501" width="270" height="62" rx="20" fill="#A560E8"/><rect x="380" y="494" width="270" height="62" rx="20" fill="#CE82FF"/><rect x="390" y="500" width="250" height="16.12" rx="12" fill="#fff" opacity=".17"/></g><text x="515" y="534" font-size="20" font-weight="900" fill="#fff" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">khata.js</text><path d="M292 480 C 330 480, 340 525, 372 525" fill="none" stroke="#CE82FF" stroke-width="5" class="flow"/><ellipse cx="920" cy="536" rx="170" ry="20" fill="#000" opacity=".22"/>
+    <g class="fade" filter="url(#sh)">
+    <path d="M770 292 v190 q0 42 150 42 q150 0 150-42 v-190 q0 42-150 42 q-150 0-150-42z" fill="#46A302"/>
+    <rect x="770" y="292" width="52" height="164" fill="#fff" opacity=".15"/>
+    <rect x="1004" y="292" width="66" height="164" fill="#000" opacity=".16"/>
+    <ellipse cx="920" cy="292" rx="150" ry="42" fill="#58CC02"/>
+    <ellipse cx="920" cy="292" rx="112" ry="30" fill="#8BE84D"/>
+    <ellipse cx="920" cy="292" rx="66" ry="17" fill="#58CC02"/></g><text x="920" y="392" font-size="32" font-weight="900" fill="#fff" text-anchor="middle">Supabase</text><text x="920" y="428" font-size="22" font-weight="800" fill="#E9FFD9" text-anchor="middle">PostgreSQL</text><text x="920" y="462" font-size="18" font-weight="800" fill="#E9FFD9" text-anchor="middle">triggers + RLS</text><path d="M658 279 C 712 279, 712 340, 764 340" fill="none" stroke="#58CC02" stroke-width="5" class="flow"/><circle cx="764" cy="340" r="6" fill="#58CC02"/><path d="M658 361 C 712 361, 712 384, 764 384" fill="none" stroke="#58CC02" stroke-width="5" class="flow"/><circle cx="764" cy="384" r="6" fill="#58CC02"/><path d="M658 443 C 712 443, 712 428, 764 428" fill="none" stroke="#58CC02" stroke-width="5" class="flow"/><circle cx="764" cy="428" r="6" fill="#58CC02"/><path d="M658 525 C 712 525, 712 472, 764 472" fill="none" stroke="#58CC02" stroke-width="5" class="flow"/><circle cx="764" cy="472" r="6" fill="#58CC02"/><g filter="url(#sh)"><rect x="800" y="559" width="175.44" height="40" rx="20" fill="#46A302"/><rect x="800" y="552" width="175.44" height="40" rx="20" fill="#58CC02"/><rect x="810" y="558" width="155.44" height="10.4" rx="12" fill="#fff" opacity=".17"/></g><text x="887.72" y="579" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">db_schema.sql</text><text x="600" y="646" font-size="17" font-weight="800" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">index.html · style.css · sw.js · manifest.json · vercel.json</text></svg>

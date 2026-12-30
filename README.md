@@ -1,30 +1,32 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/branding/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/branding/hero-light.svg">
-  <img alt="Darzi Khata — Tailor Shop Management PWA (animated banner)" src="docs/assets/branding/hero-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/assets/branding/hero-mobile-dark.svg?v=ultra5">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="docs/assets/branding/hero-mobile-light.svg?v=ultra5">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/branding/hero-dark.svg?v=ultra5">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/branding/hero-light.svg?v=ultra5">
+  <img alt="Darzi Khata — tailor mascot measuring a customer at a clay shop counter with ceiling fan, mannequin, steam iron, chai cup, speech bubbles and phone app. Conceptual illustration, not a screenshot." src="docs/assets/branding/hero-light.svg?v=ultra5" width="100%">
 </picture>
 
 <br>
 
-[![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-88.0%25-F7DF1E?style=flat-square&logo=javascript&logoColor=2D3436)](docs/assets/charts/languages.svg)
-[![CSS](https://img.shields.io/badge/CSS-Claymorphism-4F7CFF?style=flat-square&logo=css3&logoColor=white)](style.css)
-[![Supabase PostgreSQL](https://img.shields.io/badge/Backend-Supabase%20PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](db_schema.sql)
-[![PWA Ready](https://img.shields.io/badge/App-PWA%20(manifest%20%2B%20sw.js)-51CF66?style=flat-square)](manifest.json)
-[![Vercel Config](https://img.shields.io/badge/Deploy-Vercel%20SPA-000000?style=flat-square&logo=vercel&logoColor=white)](vercel.json)
-[![3D Showcase](https://img.shields.io/badge/Interactive-3D%20Showcase-9775FA?style=flat-square)](docs/showcase/index.html)
-[![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey?style=flat-square)](#license--credits)
+[![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-88.0%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=2D3436)](docs/assets/charts/stats.svg?v=ultra5)
+[![CSS Claymorphism](https://img.shields.io/badge/CSS-Claymorphism-1CB0F6?style=for-the-badge&logo=css3&logoColor=white)](style.css)
+[![Supabase PostgreSQL](https://img.shields.io/badge/Backend-Supabase%20PostgreSQL-58CC02?style=for-the-badge&logo=supabase&logoColor=white)](db_schema.sql)
+[![PWA Ready](https://img.shields.io/badge/App-PWA%20(manifest%20%2B%20sw.js)-FFC800?style=for-the-badge)](manifest.json)
+[![Vercel Config](https://img.shields.io/badge/Deploy-Vercel%20SPA-3C3C3C?style=for-the-badge&logo=vercel&logoColor=white)](vercel.json)
+[![3D Showcase](https://img.shields.io/badge/Interactive-3D%20Showcase-CE82FF?style=for-the-badge)](docs/showcase/index.html)
+[![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey?style=for-the-badge)](#license--credits)
 
 <br>
 
 **A mobile-first, zero-build Progressive Web App for Pakistani tailor shops to manage customers (*Grahak*), measurements (*Naap*), orders, credit ledgers (*Udaar / Wasoli*), workers (*Karigars*), and 80mm thermal receipts — backed by Supabase PostgreSQL.**
 
-[Architecture](docs/architecture.md) · [Interactive 3D Showcase](docs/showcase/index.html) · [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [Deployment](docs/deployment.md)
+[Meet the Shop](#meet-the-shop) · [Inside the Shop](#inside-the-shop) · [A Day in the Shop](#a-day-in-the-shop) · [The Story](#the-story-in-one-strip) · [Features](#key-features) · [Order Pipeline](#order-pipeline) · [Khata Ledger](#khata-ledger) · [Measurements](#measurements-naap) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Known Gaps](#known-repository-gaps)
 
 </div>
 
-<p align="center"><img src="docs/assets/decorations/divider.svg" alt="" width="100%"></p>
+<p align="center"><img src="docs/assets/decorations/divider.svg?v=ultra5" alt="Measuring-tape divider with needle thread and scissors" width="100%"></p>
 
 ## Overview
 
@@ -34,19 +36,41 @@ The UI follows a **Claymorphism** visual style (`style.css`) with a five-tab bot
 
 > **Honest Visual & Repo Status Note:** All banners, animations, and 3D views below are **conceptual / architectural visualizations** generated from the verified codebase—not live app screenshots. Because this repository is a flat root upload (`20` files, `0` subdirectories) and omits the router/Supabase bootstrap file (`js/app.js`) referenced by `index.html`, the live app cannot be executed directly without restoring `js/app.js` and aligning paths. See [Known Repository Gaps](#known-repository-gaps).
 
-## Interactive Preview & Pipeline Animation
+## Meet the Shop
 
-<p align="center">
-  <img src="docs/assets/animations/pipeline-demo.gif" alt="Conceptual animated GIF of Darzi Khata 6-stage order pipeline and ledger trigger sync" width="100%">
-</p>
+<p align="center"><img src="docs/assets/branding/shopfront.svg?v=ultra5" alt="Conceptual Darzi Khata evening shopfront with neon DARZI KHATA signboard, striped awning, window-display kurtas, street lamps, passing rickshaw, chai dhaba sign, and tailor, customer and karigar characters" width="100%"></p>
+
+<p align="center"><img src="docs/assets/diagrams/character-cards.svg?v=ultra5" alt="Conceptual mascot cards: Darzi the tailor, Grahak the customer, and Karigar the worker, labelled as illustrated mascots, not real people" width="100%"></p>
+
+The Darzi, Grahak, and Karigar above are **conceptual mascots** for the real roles in the app (`customers.js`, `orders_v6.js`, `karigars.js`, `khata.js`) — illustrated characters, not real people and not live screenshots.
+
+## Inside the Shop
+
+<p align="center"><img src="docs/assets/diagrams/isometric-shop.svg?v=ultra5" alt="Isometric cutaway dollhouse of the conceptual Darzi Khata shop: kapra shelf, cutting table, silai row with two machines, fitting corner with mirror and parda, counter, and khata desk" width="100%"></p>
+
+An isometric cutaway of the workflow the modules serve: kapra shelf → cutting table → silai row (karigars) → fitting corner → counter (udaar/wasoli) → khata desk. Conceptual dollhouse, not a floor plan of a real shop.
+
+## A Day in the Shop
+
+<p align="center"><img src="docs/assets/diagrams/day-in-shop.svg?v=ultra5" alt="Illustrative day timeline: subah shutter open, grahak arrives, naap, silai, wasoli, delivery, raat shutter band, with clock faces and sky changing per panel" width="100%"></p>
+
+Subah shutter khulta hai, grahak kapra lata hai, naap hota hai, silai chalti hai, wasoli khate mein likhi jati hai, delivery hoti hai — aur raat ko shutter band. Times are illustrative; the steps map to the real modules below.
+
+## The Story in One Strip
+
+<p align="center"><img src="docs/assets/diagrams/at-a-glance.svg?v=ultra5" alt="Four steps: paper khata, phone app with five tabs, Supabase trigger brain, happy delivery with WhatsApp and receipt" width="100%"></p>
 
 | Visual Asset | Type | Open / Inspect |
 | --- | --- | --- |
-| **Animated Hero (Dark / Light)** | Responsive SVG with CSS/SMIL motion | Automatically switches via `<picture>` above |
-| **Pipeline & Trigger Demo** | Conceptual animated GIF (36 frames, 94.8 KB) | [`docs/assets/animations/pipeline-demo.gif`](docs/assets/animations/pipeline-demo.gif) |
-| **Interactive 3D Architecture Showcase** | Self-contained HTML5 3D Canvas app (zero CDN) | [`docs/showcase/index.html`](docs/showcase/index.html) |
+| **Animated Hero (Dark / Light / Mobile)** | Clay skeuomorphic SVG scene, CSS motion | Automatically switches via `<picture>` above |
+| **Shopfront + Character Cards** | Evening clay shopfront (neon sign, rickshaw, chai dhaba) and Darzi/Grahak/Karigar mascot cards | [`docs/assets/branding/shopfront.svg`](docs/assets/branding/shopfront.svg) |
+| **Isometric Shop + Day Timeline** | Cutaway dollhouse of six shop corners and a subah-to-raat day strip | [`docs/assets/diagrams/isometric-shop.svg`](docs/assets/diagrams/isometric-shop.svg) · [`docs/assets/diagrams/day-in-shop.svg`](docs/assets/diagrams/day-in-shop.svg) |
+| **Pipeline Animation** | Animated SVG (text never clips) | [`docs/assets/animations/pipeline-demo.svg`](docs/assets/animations/pipeline-demo.svg) |
+| **Interactive 3D Showcase** | Three.js rotating spool, clay buttons, tech chips | [`docs/showcase/index.html`](docs/showcase/index.html) |
 
 ## Key Features
+
+<p align="center"><img src="docs/assets/diagrams/features.svg?v=ultra5" alt="Eight module cards: Dashboard, Grahak, Naap, Orders, Khata, Karigars, Reports, Receipt, each with its source file" width="100%"></p>
 
 Every feature below is verified directly against the source modules in this repository:
 
@@ -62,31 +86,29 @@ Every feature below is verified directly against the source modules in this repo
 | **Thermal Receipts** | `receipt.js` | Exposes `window.printOrderReceipt(order)` to render an `80mm` monospace thermal receipt popup (`@media print`) with remaining balance calculation and auto-triggered printing. |
 | **PWA & SPA Hosting** | `manifest.json`, `sw.js`, `vercel.json` | Installable portrait PWA shell with inline SVG scissor icon, network-first caching (`darzi-khata-v1`), and Vercel SPA rewrites (`/*` → `/index.html`). |
 
-## Architecture & Technical Diagrams
+## Order Pipeline
 
-### System Architecture
+<p align="center"><img src="docs/assets/diagrams/order-journey.svg?v=ultra5" alt="Six order stages on a stitched thread path: Pending, Cutting, Stitching, Finishing, Ready, Delivered" width="100%"></p>
 
-<p align="center">
-  <img src="docs/assets/diagrams/architecture.svg" alt="Darzi Khata System Architecture Diagram" width="100%">
-</p>
+## Khata Ledger
 
-### 6-Stage Order Pipeline & Pricing Model
+<p align="center"><img src="docs/assets/diagrams/khata-ledger.svg?v=ultra5" alt="Open khata book with Udaar credit page and Wasoli payment page, rupee coins and WhatsApp reminder" width="100%"></p>
 
-<p align="center">
-  <img src="docs/assets/diagrams/order-pipeline.svg" alt="Darzi Khata 6-Stage Order Pipeline Diagram" width="100%">
-</p>
+## Measurements (Naap)
 
-### Order Creation to Ledger Balance Sync
+<p align="center"><img src="docs/assets/diagrams/measurements.svg?v=ultra5" alt="Kurta illustration with measuring tape and ten Naap field callouts" width="100%"></p>
 
-<p align="center">
-  <img src="docs/assets/diagrams/data-flow.svg" alt="Darzi Khata Order and Ledger Data Flow" width="100%">
-</p>
+## Architecture
+
+<p align="center"><img src="docs/assets/diagrams/architecture.svg?v=ultra5" alt="Phone PWA connected through JavaScript modules to a Supabase PostgreSQL cylinder with triggers" width="100%"></p>
+
+### Glowing Data Flow
+
+<p align="center"><img src="docs/assets/diagrams/data-flow.svg?v=ultra5" alt="Order created, khata entry, trigger fires, balance sync, receipt and WhatsApp ping" width="100%"></p>
 
 ### Database Schema ER Map (`db_schema.sql`)
 
-<p align="center">
-  <img src="docs/assets/diagrams/database-er.svg" alt="Darzi Khata PostgreSQL ER Diagram" width="100%">
-</p>
+<p align="center"><img src="docs/assets/diagrams/database-er.svg?v=ultra5" alt="Five stitched table cards: customers, measurements, orders, khata_entries, karigars" width="100%"></p>
 
 <details>
 <summary><strong>View Mermaid ER Diagram (inline GitHub rendering)</strong></summary>
@@ -196,6 +218,8 @@ self.addEventListener('fetch', event => {
 
 ## Quick Start
 
+<p align="center"><img src="docs/assets/diagrams/terminal.svg?v=ultra5" alt="Terminal quick start: run schema, restore bootstrap, serve locally" width="100%"></p>
+
 1. **Create database objects:** Open Supabase Dashboard → SQL Editor → New Query → run [`db_schema.sql`](db_schema.sql).
 2. **Restore paths & bootstrap file:** See [`docs/installation.md`](docs/installation.md) for aligning `css/` + `js/` paths referenced by `index.html` and restoring the missing `js/app.js`.
 3. **Run locally:**
@@ -205,15 +229,11 @@ self.addEventListener('fetch', event => {
    Open `http://localhost:3000`.
 4. **Deploy to Vercel:** See [`docs/deployment.md`](docs/deployment.md) (`vercel` / `vercel --prod`).
 
+More detail: [Architecture](docs/architecture.md) · [Configuration](docs/configuration.md) · [Installation](docs/installation.md) · [Deployment](docs/deployment.md)
+
 ## Language & File Composition
 
-<p align="center">
-  <img src="docs/assets/charts/languages.svg" alt="Language composition chart: JavaScript 88.0%, CSS 8.2%, PLpgSQL 2.4%, HTML 1.4%" width="100%">
-</p>
-
-<p align="center">
-  <img src="docs/assets/charts/file-composition.svg" alt="Exact measured file size chart across all 20 root files" width="100%">
-</p>
+<p align="center"><img src="docs/assets/charts/stats.svg?v=ultra5" alt="Language donut: JavaScript 88.0 percent, CSS 8.2, PLpgSQL 2.4, HTML 1.4, plus verified repo facts" width="100%"></p>
 
 ## Known Repository Gaps
 
@@ -231,6 +251,7 @@ Verified directly in the source code and documented honestly:
 
 - **License:** No `LICENSE` file is present in the repository. All rights remain with the repository authors unless a license is added.
 - **Repository:** [`Ayyano/darzi-khata-copy`](https://github.com/Ayyano/darzi-khata-copy) (commits by `M-Ayan-Ali` and `Ayyano`, Feb 13, 2026).
+- **Author:** Muhammad Ayan Ali · [@Ayyano](https://github.com/Ayyano)
 - **Runtime Dependencies:** Loaded via CDN in `index.html` — [`@supabase/supabase-js@2`](https://github.com/supabase/supabase-js) and Google Fonts (`Inter`, `Poppins`).
 
-<p align="center"><img src="docs/assets/decorations/footer.svg" alt="Darzi Khata footer" width="100%"></p>
+<p align="center"><img src="docs/assets/decorations/footer.svg?v=ultra5" alt="Darzi Khata shopfront footer with tailor and customer under a striped awning" width="100%"></p>

@@ -1,74 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 280" width="1120" height="280" role="img" aria-label="Darzi Khata order and ledger data flow">
-  <defs>
-    <marker id="df-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7CFF"/>
-    </marker>
-    <marker id="df-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3DA84E"/>
-    </marker>
-  </defs>
-
-  <rect width="1120" height="280" rx="18" fill="#FFFFFF" stroke="#D6E4FF" stroke-width="1.5"/>
-  <text x="34" y="40" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#2D3436">Core Data Flow — Order Creation to Ledger Balance Sync</text>
-  <text x="34" y="60" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#636E72">Grounded in orders_v6.js, khata.js, receipt.js, and the PL/pgSQL trigger in db_schema.sql</text>
-
-  <!-- Step 1 -->
-  <rect x="34" y="88" width="180" height="122" rx="14" fill="#F0F4FF" stroke="#8BABFF" stroke-width="1.4"/>
-  <circle cx="58" cy="112" r="12" fill="#4F7CFF"/>
-  <text x="58" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
-  <text x="78" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Customer &amp; Naap</text>
-  <text x="50" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#3A5FCC">customers.js</text>
-  <text x="50" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Saves profile (phone</text>
-  <text x="50" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">UNIQUE) &amp; garment</text>
-  <text x="50" y="192" font-family="Inter, sans-serif" font-size="11" fill="#636E72">measurements.</text>
-
-  <!-- Step 2 -->
-  <rect x="252" y="88" width="190" height="122" rx="14" fill="#FFF8F0" stroke="#FF922B" stroke-width="1.4"/>
-  <circle cx="276" cy="112" r="12" fill="#FF922B"/>
-  <text x="276" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">2</text>
-  <text x="296" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Order Entry</text>
-  <text x="268" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#9A4E0C">orders_v6.js</text>
-  <text x="268" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Assigns karigar, sets</text>
-  <text x="268" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">rates; DB computes</text>
-  <text x="268" y="192" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#9A4E0C">total_amount</text>
-
-  <!-- Step 3 -->
-  <rect x="480" y="88" width="190" height="122" rx="14" fill="#FFE0E0" stroke="#FF6B6B" stroke-width="1.4"/>
-  <circle cx="504" cy="112" r="12" fill="#FF6B6B"/>
-  <text x="504" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
-  <text x="524" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Khata Entry</text>
-  <text x="496" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#C92A2A">khata_entries INSERT</text>
-  <text x="496" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Records debit (udaar)</text>
-  <text x="496" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">or payment received</text>
-  <text x="496" y="192" font-family="Inter, sans-serif" font-size="11" fill="#636E72">(wasoli).</text>
-
-  <!-- Step 4 -->
-  <rect x="708" y="88" width="184" height="122" rx="14" fill="#E5DBFF" stroke="#9775FA" stroke-width="1.4"/>
-  <circle cx="732" cy="112" r="12" fill="#9775FA"/>
-  <text x="732" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">4</text>
-  <text x="752" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">DB Trigger Sync</text>
-  <text x="724" y="142" font-family="'SFMono-Regular', monospace" font-size="10" fill="#5F3DC4">update_customer_balance()</text>
-  <text x="724" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">Updates customers.</text>
-  <text x="724" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">balance &amp; snapshots</text>
-  <text x="724" y="192" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#5F3DC4">balance_after</text>
-
-  <!-- Step 5 -->
-  <rect x="930" y="88" width="156" height="122" rx="14" fill="#D3F9D8" stroke="#51CF66" stroke-width="1.4"/>
-  <circle cx="954" cy="112" r="12" fill="#3DA84E"/>
-  <text x="954" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">5</text>
-  <text x="974" y="116" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#2D3436">Receipt &amp; Share</text>
-  <text x="946" y="142" font-family="'SFMono-Regular', monospace" font-size="10.5" fill="#2B8A3E">receipt.js</text>
-  <text x="946" y="162" font-family="Inter, sans-serif" font-size="11" fill="#636E72">80mm print popup,</text>
-  <text x="946" y="177" font-family="Inter, sans-serif" font-size="11" fill="#636E72">wa.me message, and</text>
-  <text x="946" y="192" font-family="Inter, sans-serif" font-size="11" fill="#636E72">dashboard_stats view.</text>
-
-  <!-- Arrows -->
-  <line x1="214" y1="149" x2="250" y2="149" stroke="#4F7CFF" stroke-width="2.5" marker-end="url(#df-arrow)"/>
-  <line x1="442" y1="149" x2="478" y2="149" stroke="#4F7CFF" stroke-width="2.5" marker-end="url(#df-arrow)"/>
-  <line x1="670" y1="149" x2="706" y2="149" stroke="#4F7CFF" stroke-width="2.5" marker-end="url(#df-arrow)"/>
-  <line x1="892" y1="149" x2="928" y2="149" stroke="#3DA84E" stroke-width="2.5" marker-end="url(#df-green)"/>
-
-  <!-- Bottom note bar -->
-  <rect x="34" y="230" width="1052" height="30" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="50" y="249" font-family="Inter, sans-serif" font-size="11.5" fill="#475569">Order formula in PostgreSQL:  total_amount = (stitching_rate + cloth_rate + other_charges - discount) × quantity  (STORED generated column)</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-label="Data flow from order creation through trigger to balance sync and receipt">
+<title>Data flow from order creation through trigger to balance sync and receipt</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B201B"/><stop offset="1" stop-color="#131F24"/></linearGradient>
+<linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14D4C4" stop-opacity=".55"/><stop offset=".5" stop-color="#CE82FF" stop-opacity=".35"/><stop offset="1" stop-color="#FFC800" stop-opacity=".45"/></linearGradient>
+<linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58CC02"/><stop offset=".55" stop-color="#14D4C4"/><stop offset="1" stop-color="#1CB0F6"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A52"/><stop offset=".5" stop-color="#9A683A"/><stop offset="1" stop-color="#7A4E28"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEBFF"/><stop offset=".55" stop-color="#6FC7E8"/><stop offset="1" stop-color="#2E8FB8"/></linearGradient>
+<radialGradient id="bulbGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC800" stop-opacity=".55"/><stop offset="1" stop-color="#FFC800" stop-opacity="0"/></radialGradient>
+<linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9AE"/><stop offset=".55" stop-color="#F2B880"/><stop offset="1" stop-color="#D98E56"/></linearGradient>
+<linearGradient id="clothSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".20"/></linearGradient>
+<linearGradient id="evening" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A5E"/><stop offset=".55" stop-color="#7A3B6E"/><stop offset="1" stop-color="#FF9A5A"/></linearGradient>
+<radialGradient id="mesh1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#14D4C4" stop-opacity=".20"/><stop offset="1" stop-color="#14D4C4" stop-opacity="0"/></radialGradient>
+<radialGradient id="mesh2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#CE82FF" stop-opacity=".18"/><stop offset="1" stop-color="#CE82FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="mesh3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC800" stop-opacity=".16"/><stop offset="1" stop-color="#FFC800" stop-opacity="0"/></radialGradient>
+<linearGradient id="awning" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58CC02"/><stop offset=".5" stop-color="#8BE84D"/><stop offset="1" stop-color="#46A302"/></linearGradient>
+<pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#FFF6E9" opacity=".07"/><circle cx="10" cy="10" r="1.6" fill="#FFF6E9" opacity=".07"/></pattern>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".28"/></filter>
+<filter id="glowf" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<style>
+text{font-family:ui-rounded,'SF Pro Rounded',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.fade{animation:fadeUp .9s ease-out both} .d1{animation-delay:.12s} .d2{animation-delay:.24s} .d3{animation-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.float{animation:float 3.6s ease-in-out infinite} .float2{animation:float 4.4s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.flow{stroke-dasharray:9 8;animation:dash 1.1s linear infinite} @keyframes dash{to{stroke-dashoffset:-17}}
+.tw{animation:tw 2.4s ease-in-out infinite} @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.bob{animation:bob 2.2s ease-in-out infinite} @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.blink{animation:blink 1s steps(1) infinite} @keyframes blink{50%{opacity:0}}
+.spin{transform-origin:center;transform-box:fill-box;animation:spin 14s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
+.press{animation:press 2.8s ease-in-out infinite} @keyframes press{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.needle{animation:needle .55s ease-in-out infinite} @keyframes needle{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.glowPulse{animation:glowPulse 2.6s ease-in-out infinite} @keyframes glowPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.pop{transform-box:fill-box;transform-origin:20% 100%;animation:pop 3.2s ease-in-out infinite} @keyframes pop{0%,18%{transform:scale(.6);opacity:0}30%,82%{transform:scale(1);opacity:1}94%,100%{transform:scale(.85);opacity:0}}
+.eye{transform-box:fill-box;transform-origin:center;animation:eyeBlink 4.6s ease-in-out infinite} @keyframes eyeBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.coinDrop{animation:coinDrop 2.8s ease-in infinite} @keyframes coinDrop{0%{transform:translateY(-26px);opacity:0}25%{opacity:1}75%{transform:translateY(30px);opacity:1}100%{transform:translateY(44px);opacity:0}}
+.walk{animation:walk 1.1s ease-in-out infinite} @keyframes walk{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
+.steam{animation:steam 2.2s ease-out infinite} @keyframes steam{0%{transform:translateY(4px);opacity:0}40%{opacity:.9}100%{transform:translateY(-12px);opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.8s ease-in-out infinite} @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+.neon{animation:neon 2.8s ease-in-out infinite} @keyframes neon{0%,100%{opacity:.35}50%{opacity:.95}}
+.rick{animation:rick 9s ease-in-out infinite} @keyframes rick{0%,100%{transform:translateX(0)}50%{transform:translateX(46px)}}
+.bird{animation:bird 5s ease-in-out infinite} @keyframes bird{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-10px)}}
+.trail{animation:trail 1.8s ease-in-out infinite} @keyframes trail{0%,100%{opacity:.15;transform:translateY(3px)}50%{opacity:1;transform:translateY(-4px)}}
+.packet{animation:packet 3s ease-in-out infinite} @keyframes packet{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(512px,-14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></defs>
+<rect width="1200" height="580" rx="36" fill="url(#bg)"/><rect width="1200" height="580" rx="36" fill="url(#weave)"/>
+<ellipse cx="192" cy="116" rx="408" ry="244" fill="url(#mesh1)"/><ellipse cx="1032" cy="139" rx="384" ry="232" fill="url(#mesh2)"/><ellipse cx="624" cy="510" rx="480" ry="197" fill="url(#mesh3)"/><rect x="0" y="418" width="1200" height="162" fill="#17332C" opacity=".55"/>
+    <path d="M0 418 H1200" stroke="#2E5A4E" stroke-width="4" opacity=".6"/><path d="M120 0 V418" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M280 0 V418" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M440 0 V418" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M600 0 V418" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M760 0 V418" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M920 0 V418" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><path d="M1080 0 V418" stroke="#2E5A4E" stroke-width="3" opacity=".35"/><polygon points="744,0 984,0 660,580 360,580" fill="#FFE58A" opacity=".07"/><polygon points="1032,0 1200,0 936,580 744,580" fill="#BDEBFF" opacity=".06"/>
+    <ellipse cx="600.0" cy="554" rx="432" ry="20" fill="#FF4B4B" opacity=".08"/>
+    <ellipse cx="600.0" cy="554" rx="324" ry="13" fill="none" stroke="#FFC800" stroke-width="3" stroke-dasharray="9 8" opacity=".4"/><g filter="url(#sh)"><rect x="56" y="47" width="218.96" height="40" rx="20" fill="#46A302"/><rect x="56" y="40" width="218.96" height="40" rx="20" fill="#58CC02"/><rect x="66" y="46" width="198.96" height="10.4" rx="12" fill="#fff" opacity=".17"/></g><text x="165.48000000000002" y="67" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">GLOWING DATA FLOW</text><text x="56" y="140" font-size="54" font-weight="900" fill="#FFF6E9" letter-spacing="-0.5">Order in, balance updated — automatically</text><path d="M58 158 h560" stroke="url(#title)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 9" class="flow"/><text x="56" y="192" font-size="22" font-weight="700" fill="#B9D8CE">The database does the bookkeeping; the tailor does the tailoring.</text><circle class="tw" style="animation-delay:0.0s" cx="1120" cy="66" r="5" fill="#58CC02"/><circle class="tw" style="animation-delay:0.35s" cx="1064" cy="104" r="4" fill="#FFC800"/><circle class="tw" style="animation-delay:0.7s" cx="1148" cy="132" r="4" fill="#1CB0F6"/><path d="M40 536 C 340 496, 760 560, 1160 522" fill="none" stroke="#FFC800" stroke-width="5" stroke-dasharray="11 9" class="flow"/><g class="fade d0"><g filter="url(#sh)"><rect x="46" y="257" width="202" height="272" rx="28" fill="#2E5A4E"/><rect x="46" y="250" width="202" height="272" rx="28" fill="#1C3A32"/><rect x="56" y="260" width="182" height="252" rx="20" fill="none" stroke="#B9D8CE" stroke-width="2" stroke-dasharray="7 7" opacity=".45"/></g><g filter="url(#sh)"><circle cx="147" cy="304" r="24" fill="#1899D6"/><circle cx="147" cy="300" r="24" fill="#1CB0F6"/><ellipse cx="140" cy="291" rx="9" ry="5" fill="#fff" opacity=".45"/></g><text x="147" y="308" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">1</text><circle cx="147" cy="384" r="44" fill="#1CB0F6" opacity=".20"/><circle cx="147" cy="384" r="33" fill="#1CB0F6" filter="url(#glowf)"/><ellipse cx="134" cy="366" rx="12" ry="6" fill="#fff" opacity=".5"/><g transform="translate(147,384) scale(0.62)" filter="url(#sh)">
+    <ellipse cx="0" cy="38" rx="30" ry="6" fill="#000" opacity=".22"/>
+    <rect x="-27" y="-36" width="54" height="13" rx="6" fill="#D9A05B"/><rect x="-27" y="23" width="54" height="13" rx="6" fill="#C78F45"/>
+    <rect x="-27" y="-36" width="54" height="5" rx="2.5" fill="#F0C078"/>
+    <rect x="-20" y="-25" width="40" height="50" rx="8" fill="#fff"/>
+    <rect x="-20" y="-25" width="12" height="50" rx="6" fill="#fff" opacity=".22"/>
+    <path d="M-20 -16 H20 M-20 -7 H20 M-20 12 H20 M-20 20 H20" stroke="#000" stroke-opacity=".20" stroke-width="3"/>
+    <rect x="-20" y="-3" width="40" height="13" fill="#FFF6E9"/>
+    <text x="0" y="7" font-size="8.5" font-weight="900" fill="#3C3C3C" text-anchor="middle">thread</text>
+    <path d="M20 14 q34 8 30 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><text x="147" y="456" font-size="20" font-weight="900" fill="#FFF6E9" text-anchor="middle">Order created</text><text x="147" y="480" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">orders_v6.js</text></g><path d="M252 370 h18" stroke="#7CFC5A" stroke-width="7" stroke-linecap="round" class="flow" filter="url(#glowf)"/><g class="fade d1"><g filter="url(#sh)"><rect x="274" y="257" width="202" height="272" rx="28" fill="#2E5A4E"/><rect x="274" y="250" width="202" height="272" rx="28" fill="#1C3A32"/><rect x="284" y="260" width="182" height="252" rx="20" fill="none" stroke="#B9D8CE" stroke-width="2" stroke-dasharray="7 7" opacity=".45"/></g><g filter="url(#sh)"><circle cx="375" cy="304" r="24" fill="#A560E8"/><circle cx="375" cy="300" r="24" fill="#CE82FF"/><ellipse cx="368" cy="291" rx="9" ry="5" fill="#fff" opacity=".45"/></g><text x="375" y="308" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">2</text><circle cx="375" cy="384" r="44" fill="#CE82FF" opacity=".20"/><circle cx="375" cy="384" r="33" fill="#CE82FF" filter="url(#glowf)"/><ellipse cx="362" cy="366" rx="12" ry="6" fill="#fff" opacity=".5"/><rect x="355" y="360" width="40" height="48" rx="6" fill="#fff"/><path d="M375 360 v48 M362 374 h8 M380 374 h8 M362 388 h8 M380 388 h8" stroke="#CE82FF" stroke-width="3.4"/><text x="375" y="456" font-size="20" font-weight="900" fill="#FFF6E9" text-anchor="middle">Khata entry</text><text x="375" y="480" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">udaar / wasoli</text></g><path d="M480 370 h18" stroke="#7CFC5A" stroke-width="7" stroke-linecap="round" class="flow" filter="url(#glowf)"/><g class="fade d2"><g filter="url(#sh)"><rect x="502" y="257" width="202" height="272" rx="28" fill="#2E5A4E"/><rect x="502" y="250" width="202" height="272" rx="28" fill="#1C3A32"/><rect x="512" y="260" width="182" height="252" rx="20" fill="none" stroke="#B9D8CE" stroke-width="2" stroke-dasharray="7 7" opacity=".45"/></g><g filter="url(#sh)"><circle cx="603" cy="304" r="24" fill="#D33131"/><circle cx="603" cy="300" r="24" fill="#FF4B4B"/><ellipse cx="596" cy="291" rx="9" ry="5" fill="#fff" opacity=".45"/></g><text x="603" y="308" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">3</text><circle cx="603" cy="384" r="44" fill="#FF4B4B" opacity=".20"/><circle cx="603" cy="384" r="33" fill="#FF4B4B" filter="url(#glowf)"/><ellipse cx="590" cy="366" rx="12" ry="6" fill="#fff" opacity=".5"/><path d="M611 352 L585 390 h17 l-7 26 L623 378 h-18z" fill="#fff"/><text x="603" y="456" font-size="20" font-weight="900" fill="#FFF6E9" text-anchor="middle">Trigger fires</text><text x="603" y="480" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">update_customer_</text><text x="603" y="500" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">balance()</text></g><path d="M708 370 h18" stroke="#7CFC5A" stroke-width="7" stroke-linecap="round" class="flow" filter="url(#glowf)"/><g class="fade d0"><g filter="url(#sh)"><rect x="730" y="257" width="202" height="272" rx="28" fill="#2E5A4E"/><rect x="730" y="250" width="202" height="272" rx="28" fill="#1C3A32"/><rect x="740" y="260" width="182" height="252" rx="20" fill="none" stroke="#B9D8CE" stroke-width="2" stroke-dasharray="7 7" opacity=".45"/></g><g filter="url(#sh)"><circle cx="831" cy="304" r="24" fill="#46A302"/><circle cx="831" cy="300" r="24" fill="#58CC02"/><ellipse cx="824" cy="291" rx="9" ry="5" fill="#fff" opacity=".45"/></g><text x="831" y="308" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">4</text><circle cx="831" cy="384" r="44" fill="#58CC02" opacity=".20"/><circle cx="831" cy="384" r="33" fill="#58CC02" filter="url(#glowf)"/><ellipse cx="818" cy="366" rx="12" ry="6" fill="#fff" opacity=".5"/><path d="M805 366 h52 M831 356 v34 M805 366 l-10 20 h20z M857 366 l-10 20 h20z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/><rect x="815" y="396" width="32" height="8" rx="4" fill="#fff"/><text x="831" y="456" font-size="20" font-weight="900" fill="#FFF6E9" text-anchor="middle">Balance sync</text><text x="831" y="480" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">balance_after</text><text x="831" y="500" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">snapshot</text></g><path d="M936 370 h18" stroke="#7CFC5A" stroke-width="7" stroke-linecap="round" class="flow" filter="url(#glowf)"/><g class="fade d1"><g filter="url(#sh)"><rect x="958" y="257" width="202" height="272" rx="28" fill="#2E5A4E"/><rect x="958" y="250" width="202" height="272" rx="28" fill="#1C3A32"/><rect x="968" y="260" width="182" height="252" rx="20" fill="none" stroke="#B9D8CE" stroke-width="2" stroke-dasharray="7 7" opacity=".45"/></g><g filter="url(#sh)"><circle cx="1059" cy="304" r="24" fill="#E5A800"/><circle cx="1059" cy="300" r="24" fill="#FFC800"/><ellipse cx="1052" cy="291" rx="9" ry="5" fill="#fff" opacity=".45"/></g><text x="1059" y="308" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">5</text><circle cx="1059" cy="384" r="44" fill="#FFC800" opacity=".20"/><circle cx="1059" cy="384" r="33" fill="#FFC800" filter="url(#glowf)"/><ellipse cx="1046" cy="366" rx="12" ry="6" fill="#fff" opacity=".5"/><path d="M1041 356 h36 v52 l-9-8-9 8-9-8-9 8z" fill="#fff"/><path d="M1049 372 h20 M1049 386 h20" stroke="#FFC800" stroke-width="3.6"/><text x="1059" y="456" font-size="20" font-weight="900" fill="#FFF6E9" text-anchor="middle">Receipt + ping</text><text x="1059" y="480" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">80mm print</text><text x="1059" y="500" font-size="14.5" font-weight="700" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">WhatsApp</text></g><g transform="translate(84,540) scale(0.58)"><ellipse cx="0" cy="18" rx="52" ry="10" fill="#000" opacity=".2"/>
+    <path d="M38 8 q34-4 30-30" fill="none" stroke="#E8913A" stroke-width="11" stroke-linecap="round"/>
+    <path d="M62 -16 q4 6 2 12" stroke="#B45F16" stroke-width="5" fill="none"/>
+    <ellipse cx="0" cy="2" rx="48" ry="24" fill="#F5A742"/><ellipse cx="-8" cy="-4" rx="34" ry="16" fill="#FFBE6B"/>
+    <path d="M-22 -18 q4 12 0 22 M0 -22 q4 14 0 26 M22 -18 q4 12 0 22" stroke="#D97E22" stroke-width="5" fill="none" opacity=".7"/>
+    <circle cx="-42" cy="-8" r="21" fill="#F5A742"/>
+    <path d="M-58 -22 l-4-16 16 8z M-30 -26 l6-15 10 13z" fill="#F5A742"/><path d="M-56 -24 l-2-8 8 4z M-28 -27 l3-8 5 7z" fill="#FFC4C4"/>
+    <path d="M-52 -8 q5 5 10 0 M-36 -8 q5 5 10 0" stroke="#7A4A12" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M-44 0 l4 4 l4-4" stroke="#B45F16" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-62 2 h-14 M-60 8 l-13 4 M-24 2 h13" stroke="#FFF" stroke-width="2.4" opacity=".8"/>
+    <ellipse cx="-30" cy="18" rx="15" ry="7" fill="#FFBE6B"/><ellipse cx="22" cy="18" rx="15" ry="7" fill="#FFBE6B"/>
+    <text x="18" y="-34" font-size="17" font-weight="900" fill="#B9D8CE" class="float">z z</text></g><text x="600" y="548" font-size="17" font-weight="800" fill="#B9D8CE" text-anchor="middle" font-family="ui-monospace,'SF Mono',Consolas,monospace">conceptual flow from verified schema + modules · not a live trace</text></svg>

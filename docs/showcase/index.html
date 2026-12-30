@@ -1,45 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Darzi Khata — Interactive 3D Architecture Showcase</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darzi Khata — 3D Showcase (conceptual)</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="logo-dot" aria-hidden="true">✂</span>
-        <div>
-          <h1>Darzi Khata <span class="urdu">درزی کھاتا</span></h1>
-          <p class="subtitle">Interactive 3D Architecture Showcase · Conceptual Visualization (not a live app screenshot)</p>
-        </div>
-      </div>
-      <div class="controls">
-        <button id="toggle-rotate" class="btn primary" type="button">Pause Orbit</button>
-        <button id="reset-view" class="btn" type="button">Reset View</button>
-      </div>
-    </header>
-
-    <main class="stage-wrap">
-      <canvas id="scene" aria-label="Interactive 3D diagram of Darzi Khata modules and Supabase PostgreSQL"></canvas>
-
-      <aside class="inspector" id="inspector" aria-live="polite">
-        <div class="inspector-badge" id="ins-badge">CORE BACKEND</div>
-        <h2 id="ins-title">Supabase PostgreSQL</h2>
-        <p class="meta" id="ins-file">db_schema.sql · 150 lines · 5.24 KB</p>
-        <p id="ins-desc">6 tables (customers, measurements, karigars, orders, khata_entries, karigar_payments), 2 read views (dashboard_stats, today_deliveries), and the PL/pgSQL trigger on_khata_entry_created.</p>
-        <div class="kv">
-          <div><span>Routes</span><strong id="ins-routes">REST / Realtime API</strong></div>
-          <div><span>Key Detail</span><strong id="ins-detail">STORED total_amount column</strong></div>
-        </div>
-        <p class="hint">Drag to orbit · Scroll to zoom · Click any node to inspect verified module metadata.</p>
-      </aside>
-
-      <div class="engine-note">Self-contained HTML5 3D projection engine (zero external CDN required)</div>
-    </main>
-  </div>
-  <script src="main.js"></script>
-</body>
-</html>
+<header><h1>🧵 Darzi Khata <span>درزی کھاتا</span></h1>
+<p>Rotating thread spool, clay buttons and tech chips. Drag to orbit · scroll to zoom.</p>
+<p class="note">Conceptual visualization from the verified codebase — not a live app screenshot.</p></header>
+<main id="stage" aria-label="Interactive 3D showcase canvas"></main>
+<div class="chips"><span>JavaScript</span><span>CSS Clay</span><span>Supabase</span><span>PWA</span><span>Vercel</span></div>
+<p id="fallback" hidden>3D could not load (offline or WebGL unavailable). The README diagrams show the same story: Grahak → Naap → Orders → Khata → Wasoli.</p>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>
